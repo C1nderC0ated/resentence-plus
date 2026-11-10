@@ -31,7 +31,7 @@ These are defaults for prose you write and candidates to review in prose you edi
 
 ### Be specific with what the source has
 
-Prefer the concrete details the source already supplies: names, numbers, examples, trade-offs, cause and effect. If a sentence stays vague because the source is vague, flag the gap; never invent the detail. Specific is not the same as over-precise: keep the precision the point needs, and round off detail that only proves you checked (see the baseline in `references/conversational.md`).
+Prefer the concrete details the source already supplies: names, numbers, examples, trade-offs, cause and effect. If a sentence stays vague because the source is vague, flag the gap; never invent the detail. Specific is not the same as over-precise: in copy you draft, keep the precision the point needs and round off detail that only proves you checked. In a text you edit, the author's figures stay.
 
 ### Sound like a person
 

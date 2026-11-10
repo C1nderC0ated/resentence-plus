@@ -1,6 +1,6 @@
 # Detailed reference catalog
 
-This file holds the detailed vocabulary tiers, editorial decision cards, context profiles, voice profiles, thresholds, and exception notes. The editing contract, context selection, and output format in `SKILL.md` govern how it is applied. For fiction, `references/fiction.md` changes several of these rules. Em dashes follow the core rule (zero in prose you write or rewrite, except a grammatically required Russian тире) in every context profile.
+This file holds the detailed vocabulary tiers, editorial decision cards, context profiles, voice profiles, thresholds, and exception notes. The editing contract, context selection, and output format in `SKILL.md` govern how it is applied. For fiction, `references/fiction.md` changes several of these rules. For READMEs, docs, PR descriptions, and reports, `references/technical.md` adds checks. Em dashes follow the core rule (zero in prose you write or rewrite, except a grammatically required Russian тире) in every context profile.
 
 
 
@@ -11,6 +11,8 @@ describe candidate matches, not automatic edits. Check each entry's context,
 pass conditions, protected status, and surrounding meaning before reporting a
 finding; change it only when the user's mode and scope authorize that edit.
 Replacement examples supply wording, not new facts.
+The lists find candidates. The stating-or-staging test in `SKILL.md` decides them, and it
+also catches the paraphrase no list has.
 
 The editorial decision cards below give a common format for selected rules.
 A card's ID names an editorial decision. A pattern match does not establish
@@ -19,8 +21,35 @@ catalog's existing exceptions and sources; none adds a measured authorship
 claim. Apply protection, context, and scope before selecting **edit**,
 **keep**, or **flag a gap**.
 
+### Severity of catalog entries
+
+`SKILL.md` defines the tiers. These are the catalog entries in each of the lower two; P0 is listed there.
+
+- **P1, strong style-pattern candidates:** unjustified word-list hits, template phrases, “Let's” transition openers, synonym cycling, formulaic openings, bold overuse, generic future-narrative closers, social endorsement closers, lingering-attention claims, narrated candor, stacked hedges, inflated “real/actual” adjectives, moral-adjective category errors, invented contrast-pair mirroring, bare noun-phrase lists, and dense boilerplate clusters. Apply the catalog's pass conditions and exceptions.
+- **P2, editorial polish:** em dashes, generic conclusions, repeated setup/reversal punchlines, false agency, transformation crutches, unclear domain terminology, consequence-free explanations, empty concessions, ornamental rule-of-three patterns, uniform paragraph lengths, copula avoidance, routine transitions, context-dependent hashtag stuffing, repeated Tier 3 phrases, unnecessary hyphenation, deferred nouns, dressed metaphors, announce-then-deliver labels, the welded form of aphorism formulas, and findings from the slots (headings, closers, one-sentence paragraphs). Treat these as writing-quality observations, not evidence of machine authorship.
+
+An entry that is in neither list and names no tier of its own is P2. Name a finding by its catalog heading.
+
+### Read the slots first
+
+In any text with headings or more than three paragraphs, read these on their own before the phrase scan: the title, the subtitle, and every heading; the first sentence; the last sentence of every paragraph; every paragraph that is one sentence long. Staged structure sits in these slots, and the word lists below don't reach it.
+
+| Slot | Ask | A finding when | Earned when |
+| --- | --- | --- | --- |
+| Heading | Read it alone, as a table-of-contents entry. Does it say what the section contains? | It states a verdict a reader could agree or disagree with ("The default was wrong"), withholds its content ("What the data actually shows", "Why it matters"), carries a comma clause ("The obvious follow-up, measured"), or names only a topic area ("Spawn availability") | It is a concrete label ("The 2.876-bit gap", "When create_session fails") or a term the document defines ("Provenance") |
+| Subtitle or first sentence | Does it say what the piece contains or claims? | It lists contents and teases the rest: "The parameter surface, plus the behavior the schema leaves out" | It names what is there: "Every parameter, and four behaviors that only show up in practice" |
+| Last sentence of a paragraph | Does it add a fact, or restate the paragraph as a maxim, a contrast, or a moral? | It restates: "Read-through caching is a p50 optimization sold as a latency optimization." | It states a fact the paragraph has not: "Default retries are back to 3." |
+| One-sentence paragraph | Is it a real turn, or a drum roll? | It only adds weight: "It isn't.", "And then everything broke." | A new actor, a shift of category, or a jump in time |
+
+- **Fix within scope.** A restating closer or a drum-roll line is a wording edit: cut it, or fold it back into its paragraph. Renaming a heading is a structural edit: do it when the scope allows, and flag it otherwise.
+- **Don't trade one failure for the other.** A verdict heading rewritten into an abstraction has only changed how it fails. "A sourced child signs GitHub writes as the token owner" became "GitHub authorship in a sourced child", when the label a reader needs is "Who the delegate posts as". A title that already says what happened in plain words is a label; leave it.
+- **Scope.** Headings as labels is a rule for docs, READMEs, reports, and reference pages, where headings are navigation. A blog post or a newsletter may carry a claim as its headline; treat that as the author's choice unless the body walks the claim back.
+- **Why slots:** a sentence in one of these positions can be made of ordinary words and still exist only to land a beat. Reading the slots without the body shows the shape. Adapted from declauding (`oaustegard/claude-skills`) entries 7, 9, 12, 41, and 42.
+
+*Scope fence:* the quoted headings and sentences show each case; they are not lists to match. "Provenance" is earned only in a document that defines the term.
+
 ### Formatting
-- **Em dashes (— and --)**: Replace with commas, periods, colons, parentheses, or rewrite as two sentences. Target: zero in prose you write or rewrite, in every context profile, headings and section titles included. Catch both the Unicode em dash (—) and the double-hyphen substitute (--). In English, don't swap in an en dash for the same splice; recast the sentence. List items shaped `- **Term** — description` take a colon instead (`- **Term**: description`). Em dashes inside quotations, protected text, and fixed titles stay, and so does a grammatically required Russian тире (see `references/russian.md`).
+- **Em dashes (— and --)**: Replace with commas, periods, colons, parentheses, or rewrite as two sentences. Target: zero in prose you write or rewrite, in every context profile, headings and section titles included. Catch both the Unicode em dash (—) and the double-hyphen substitute (--). A command-line flag such as `--power` is not a dash. In English, don't swap in an en dash for the same splice; recast the sentence. List items shaped `- **Term** — description` take a colon instead (`- **Term**: description`). Em dashes inside quotations, protected text, and fixed titles stay, and so does a grammatically required Russian тире (see `references/russian.md`). To pick the replacement, try commas first: an aside survives them. If the sentence falls flat, the clause after the dash was its point, so give that clause a sentence of its own (declauding's demotion test).
 - **Bold overuse**: Strip bold from most phrases. One bolded phrase per major section at most, or none. If something's important enough to bold, restructure the sentence to lead with it instead.
 - **Emoji in headers**: Remove entirely. No `## 🚀 What This Means`. Exception: social posts may use one or two emoji sparingly - at the end of a line, never mid-sentence.
 - **Excessive bullet lists**: Flag bullet-heavy sections whose content is not genuinely list-like. Convert them to prose only when the user's scope permits restructuring; otherwise report the structural problem. Feature comparisons, step-by-step instructions, and API parameters stay as lists.
@@ -28,7 +57,7 @@ claim. Apply protection, context, and scope before selecting **edit**,
 - **Immaculate typography in casual registers**: Review it as a style choice, not evidence of authorship. Correct spacing, punctuation, and capitalization can reflect a careful writer or an editor. When editing casual text, preserve the source's contractions, idiosyncratic capitalization, and deliberate rough edges; do not impose a formal house style or add mistakes to imitate a person.
 
 ### Sentence structure
-- **"It's not X - it's Y" / "This isn't about X, it's about Y"**: Rewrite as a direct positive statement. Max one per piece, and only if it serves the argument. This includes the **split-sentence form**, where the negation and the correction fall in two separate sentences rather than pivoting on a single dash or comma: "The headline isn't the speed. The real story is Y." Read on its own, each sentence looks like an innocent declarative, which is exactly why the split version slips past a check tuned to the joined phrasing - flag it the same way. AI also stacks the negation across several options before the reveal ("It's not the price. It's not the features. It's the trust."). The multi-negation countdown is the same move inflated; flag it and cut straight to the positive claim. The **tailing negation** is the clipped cousin: a bare negation fragment tacked onto the end of a sentence - "The options come from the selected item, no guessing." Write the constraint as a real clause ("without forcing the user to guess") or cut it. Carve-out: negations enumerating spec constraints in a list ("no dependencies, no telemetry") are list content, not a reveal. The minimizer form ("isn't just / merely / simply X, it's Y") is the strongest candidate. The plain "isn't X, it's Y", "isn't only X, it's Y", and the split-sentence "isn't just X. It's Y." are findings when they recur within a passage; one real correction ("It isn't raining, it's snowing.") passes. "Not only X but also Y" and "not X but Y" are ordinary correlatives and stay judgment calls. Adapted from `blader/humanizer` P9.
+- **"It's not X - it's Y" / "This isn't about X, it's about Y"**: Rewrite as a direct positive statement. Max one per piece, and only if it serves the argument. This includes the **split-sentence form**, where the negation and the correction fall in two separate sentences rather than pivoting on a single dash or comma: "The headline isn't the speed. The real story is Y." Read on its own, each sentence looks like an innocent declarative, which is exactly why the split version slips past a check tuned to the joined phrasing - flag it the same way. AI also stacks the negation across several options before the reveal ("It's not the price. It's not the features. It's the trust."). The multi-negation countdown is the same move inflated; flag it and cut straight to the positive claim. The **tailing negation** is the clipped cousin: a bare negation fragment tacked onto the end of a sentence - "The options come from the selected item, no guessing." Write the constraint as a real clause ("without forcing the user to guess") or cut it. Carve-out: negations enumerating spec constraints in a list ("no dependencies, no telemetry") are list content, not a reveal. The minimizer form ("isn't just / merely / simply X, it's Y") is the strongest candidate. The plain "isn't X, it's Y", "isn't only X, it's Y", and the split-sentence "isn't just X. It's Y." are findings when they recur within a passage; one real correction ("It isn't raining, it's snowing.") passes. "Not only X but also Y" and "not X but Y" are ordinary correlatives and stay judgment calls. A contrast is earned when the reader was already holding the rejected half: the draft proposed it earlier, or it is the default in the field. Adapted from `blader/humanizer` P9.
 - **Hollow intensifiers**: Cut `genuine` / `genuinely`, `real` (as in "a real improvement"), `truly`, `quite frankly`, `to be honest`, `let's be clear`, `it's worth noting that`, and `actually` when it only adds emphasis. The default fix for `actually` is deletion, not substitution: "This actually makes the process simpler" becomes "This makes the process simpler." Keep it when it marks a specific correction or expectation gap the sentence names ("we expected a cache hit; it was actually a miss"), though a direct contrast may still be clearer ("it was a miss, not a hit"). Just state the fact.
 - **Vague endorsement ("worth [verb]ing")**: Cut `worth reading`, `worth paying attention to`, `worth a look`, `worth exploring`, `worth checking out`, `worth your time` when it substitutes a generic thumbs-up for a reason. State why something matters only when the source supplies that reason.
 - **Hedging**: Cut empty padding such as `it's important to note that` and redundant stacks such as `could potentially`. Preserve a modal or qualifier that carries uncertainty, a condition, or a technical limitation.
@@ -276,12 +305,20 @@ These slot-fill constructions signal that a sentence was generated, not written.
 - Phrases like "marking a pivotal moment in the evolution of..." or "a watershed moment for the industry" inflate routine events into history-making ones. State what happened and let the reader judge significance.
 - If the sentence still works after you delete the inflation clause, delete it.
 - Literal-sense exclusion: bare "in the evolution of" is ordinary English and does not flag. Neutral descriptions such as "a key stage in the evolution of the vertebrate eye" and "an odd place in the evolution of systems languages" stay clean. Flag the phrase only when an inflating word such as "chapter", "milestone", "role", or "turning point" comes right before it; the object that follows doesn't decide it.
+- Verdict words beside a number: "accuracy collapsed" for a 15-point drop, "a brutal regression", "an aggressive 2x". When the number is on the page, let it carry the size. Keep the word where it is the author's stated judgment; don't add one in a draft of your own. Adapted from declauding entry 23.
 
 ### Aphorism formulas
 - Slot-fill profundity: "X is the language of Y," "X is the currency of Z," "the architecture of trust," "X becomes a trap," "X is not a tool but a mirror." The formula turns an ordinary claim into something that sounds quotable without adding precision - the shape does the persuading instead of the evidence.
 - Fix: replace the formula with the source-supported claim it gestures at. If the source says users found symmetric layouts more predictable, state that result directly; do not invent it from the metaphor alone.
 - Distinct from significance inflation (which puffs up an event's importance) and from the persuasive-authority tropes under Confidence calibration (which announce depth): this pattern manufactures a general law out of a specific observation.
 - Carve-out: quotations and established idioms ("time is money") are attributed speech or common coin - leave them. Adapted from `blader/humanizer` P32.
+- The welded form: a factual clause joined by "and" or "so" to a second clause that restates it as a general truth. "Entries the caller does not itself hold are dropped, so a child never carries a grant its parent lacks." The second clause has no concrete noun and would be true of any system. Keep the clause that says what happens and cut the one that says what it means. It sits mid-paragraph, so a pass that checks only closers misses it. Adapted from declauding entry 39.
+
+### Dressed metaphor
+- A figure of speech standing where a mechanism could be named: "information loss wearing the costume of a style fix", "dressed up as", "in a new hat", "the seam where the laugh is doing the work an argument would have to", "the hinge", "the fault line". The figure is vivid, so it reads as insight, and it usually replaces the plain description.
+- Fix: describe the mechanism, using what the source says. "That is information loss wearing the costume of a style fix" becomes "The edit removes content while looking like it removed only style."
+- Earned when the metaphor is the clearest description available and no plain noun fits. Cut the ones that add significance and keep the ones that explain. For fiction, see stock comparisons in `references/fiction.md`.
+- Judgment-only: no phrase list reaches it. Adapted from declauding entries 6 and 37.
 
 ### Generic future-narrative closers
 - "May become one of the most important narratives of the next market cycle," "could become the defining trend of the coming decade," "is poised to become the next major chapter in [X]." This shape lands a closing thought without committing to a falsifiable claim. The closer is grammatically a prediction but contains no testable content.
@@ -347,7 +384,7 @@ These slot-fill constructions signal that a sentence was generated, not written.
 ### False agency
 - Flag an obscured accountable decision-maker: "The decision emerged after the offsite" leaves unclear who made the choice. Apply only when a specific person or team exercised judgment or choice and naming them matters to the passage. This is a P2 clarity judgment, not evidence of AI authorship.
 - Name the actor only when the source identifies them. If the passage identifies the board as the decision-maker, write "The board decided after the offsite." Otherwise ask who decided; do not invent "we," a team, or an interpreter for the data.
-- Preserve conventional personification ("the data shows adoption is early"), literal system behavior, and collective shorthand ("the market rewards shipping"). "The culture shifted" may describe emergent change; "a bet lives or dies on distribution" expresses causal dependence. Neither alone establishes a hidden decision-maker. A consequential choice attributed to an abstraction, with its responsible actor missing, still flags. Adapted from `welttowelt/stop-slop-refined` ([#108](https://github.com/conorbronsdon/avoid-ai-writing/issues/108)).
+- Preserve conventional personification ("the data shows adoption is early"), literal system behavior, and collective shorthand ("the market rewards shipping"). "The culture shifted" may describe emergent change; "a bet lives or dies on distribution" expresses causal dependence. Neither alone establishes a hidden decision-maker. A consequential choice attributed to an abstraction, with its responsible actor missing, still flags. In technical and report prose, a verb that needs a mind or a body on an inanimate subject ("this asymmetry bites", "the docstring promises") is a separate check: Compressed syntax in `references/technical.md`. Adapted from `welttowelt/stop-slop-refined` ([#108](https://github.com/conorbronsdon/avoid-ai-writing/issues/108)).
 
 ### Synonym cycling
 - Review a paragraph that rotates synonyms such as "developers… engineers… practitioners… builders" for the same referent. If the variation obscures the clearest term, use that term consistently.
@@ -398,7 +435,7 @@ These slot-fill constructions signal that a sentence was generated, not written.
 - Distinct from **Notability name-dropping**: that flags piling on *specific* prestigious names to borrow their weight; this is the inverse move - the authority is deliberately *unnamed*, which is both harder to check and easier to invent. A passage can run both at once (a vague authority plus a superlative); judge each on its own terms. Raised in #39.
 
 ### Superficial -ing analyses
-- Strings of present participles used as pseudo-analysis: "symbolizing the region's commitment to progress, reflecting decades of investment, and showcasing a new era of collaboration." These say nothing. Replace them with facts already supplied, or cut them.
+- Strings of present participles used as pseudo-analysis: "symbolizing the region's commitment to progress, reflecting decades of investment, and showcasing a new era of collaboration." These say nothing. Replace them with facts already supplied, or cut them. If a tail carries a claim the source supports, the shape is the problem and the content stays: give the claim its own sentence.
 - The same move shows up without the -ing: declarative "meaning-telling" that glosses a mundane subject as if it were profound - "this represents a broader shift," "the decision symbolizes a commitment to excellence," "it speaks to a larger trend in the industry." Use a specific consequence only when the source supplies it; otherwise cut the unsupported gloss. Adapted from `Aboudjem/humanizer-skill` P40.
 
 ### Promotional language
@@ -414,9 +451,10 @@ These slot-fill constructions signal that a sentence was generated, not written.
 
 ### False ranges
 - AI creates false breadth by pairing unrelated extremes: "from the Big Bang to dark matter," "from ancient civilizations to modern startups." These sound sweeping but say nothing. List the actual topics or pick the one that matters.
+- Carve-out: a range with a scale under it is a range and stays: "from 2 to 8 bits", "from onboarding to offboarding".
 
 ### Inline-header lists
-- Bullet lists where each item starts with a bold header that repeats itself: "**Performance:** Performance improved by..." A targeted cleanup can strip the redundant label and retain the supplied point. Converting the list to paragraphs requires structural scope.
+- Bullet lists where each item starts with a bold header that repeats itself: "**Performance:** Performance improved by..." A targeted cleanup can strip the redundant label and retain the supplied point. Converting the list to paragraphs requires structural scope. Keep a label that is a real index: a term being defined, an option or flag name, a case name.
 
 ### List-label periods
 - In bulleted lists where each item leads with a short label, review a period that makes the label look like a complete sentence before the explanation continues. Strongest form: bold labels (`**Intros.**`, `**Content distribution.**`, `**Developer GTM.**`); the colon form (`**Intros:**`) makes the label-to-explanation relationship explicit. The same shape without bold (`- Intros. Years of conferences and operator network.`) can create the same break - a short noun-phrase label followed by a gloss. The colon reads as "here's what this label means"; the period reads as a sentence that the following clause then contradicts by continuing. Example tell: `- **Intros.** Years of conferences and operator network.` becomes `- **Intros:** years of conferences and operator network.` Fix the period to a colon and lowercase the start of the gloss, or drop the label and write the point as a plain sentence. Carve-outs: when the label span is a full sentence on its own (not a label introducing a gloss), the period is correct; and for the unbolded form, only flag when the leading fragment is clearly a label (a 1-4 word noun phrase, no verb) - a short complete sentence opening a bullet is fine.
@@ -425,7 +463,7 @@ These slot-fill constructions signal that a sentence was generated, not written.
 - Review title-case subheadings such as "Strategic Negotiations And Key Partnerships" when the surrounding document uses sentence case. Use sentence case for subheadings; reserve title case for the piece's main title when the house style calls for it.
 
 ### Hyphenated modifier stacking
-- Stacked compound modifiers: "a high-quality, well-architected, future-proof solution." The individual hyphens may be correct; the problem is the density. Cut to the modifier that matters. In [Avoid AI Writing's exploratory counts](https://github.com/conorbronsdon/avoid-ai-writing/tree/77a859acdd87ad1b7450e46a1d1651f2b3007833/docs/research/hape-2026-11) on [HAP-E](https://huggingface.co/datasets/browndw/human-ai-parallel-corpus) ([dataset paper](https://arxiv.org/abs/2410.16107)), the literal comma-separated hyphen-pair regex matched 32–43 per million words in GPT-4o, GPT-4o-mini and Llama 3 Instruct continuations (2024 models), against 53.1 in the matched human text. This measures a narrow text shape, not every grammatical modifier stack. The corpus has no dedicated marketing register. Review density as an editing problem; this sample does not establish authorship. Adapted from `blader/humanizer` P26.
+- Stacked compound modifiers: "a high-quality, well-architected, future-proof solution." The individual hyphens may be correct; the problem is the density. Cut to the modifier that matters. In [Avoid AI Writing's exploratory counts](https://github.com/conorbronsdon/avoid-ai-writing/tree/77a859acdd87ad1b7450e46a1d1651f2b3007833/docs/research/hape-2026-11) on [HAP-E](https://huggingface.co/datasets/browndw/human-ai-parallel-corpus) ([dataset paper](https://arxiv.org/abs/2410.16107)), the literal comma-separated hyphen-pair regex matched 32–43 per million words in GPT-4o, GPT-4o-mini and Llama 3 Instruct continuations (2024 models), against 53.1 in the matched human text. This measures a narrow text shape, not every grammatical modifier stack. The corpus has no dedicated marketing register. Review density as an editing problem; this sample does not establish authorship. In technical and report prose, stacks of nouns ("dry-run write prevention") are a separate check: Compressed syntax in `references/technical.md`. Adapted from `blader/humanizer` P26.
 
 ### Unnecessary hyphenation
 - Check welded open noun phrases: "research-impact aggregator" becomes "research impact aggregator," "data-source strategy" becomes "data source strategy," and "Python-package usage" becomes "Python package usage."
@@ -466,11 +504,13 @@ These slot-fill constructions signal that a sentence was generated, not written.
 - The fix: remove the unsupported novelty claim while preserving any supported action and first-person experience. If the source says Michel demonstrated context poisoning, describe that demonstration; the sentence alone does not establish it. When novelty is uncertain, retain the uncertainty or flag the gap rather than assuming either novelty or prior art.
 - Related patterns to flag: "the failure mode nobody's naming," "a problem nobody talks about," "the insight everyone's missing," "what nobody tells you about." These are engagement-bait framings that claim scarcity of knowledge where none exists.
 - Also flag invented labels: pseudo-analytical compound terms coined mid-sentence and never defined ("the supervision paradox," "the context-collapse problem," "a coordination tax"). Naming a concept is not explaining it. Define the term on first use or describe the mechanism instead of branding it. Source: tropes.fyi (Invented Labels).
+- Documented behaviour presented as a find: "It turns out that", "Hidden in the API", "Buried in the docs", followed by something the documentation states. State the behaviour and where it is documented. Say that the writer missed it only when the source says so. Adapted from declauding entry 18.
 
 ### Infomercial engagement hooks
 - Punchy fragment-hooks that tee up a reveal: "The catch?", "The kicker?", "Here's the thing.", "But here's the kicker:", "The best part?", "Plot twist:", "The result?". AI uses these to fake momentum and manufacture suspense around ordinary information - the prose equivalent of a late-night infomercial.
 - Distinct from rhetorical-question openers (which stall before a point) and chatbot artifacts (which perform helpfulness): these are mid-flow teasers that pad the rhythm. The fix is to delete the hook and state the thing. "The catch? It only works on weekends." becomes "It only works on weekends." Adapted from `Aboudjem/humanizer-skill` P41.
 - The same move in a fake-candid register: "Honestly?", "Look,", "Real talk:", "Let's be honest -" as standalone openers that stage a pause before an ordinary point. The tell is the theatrical setup-and-reveal, not the word - "honestly" or "look" mid-sentence in casual prose is ordinary English and stays unflagged. Adapted from `blader/humanizer` P33.
+- The same move in punctuation: a paragraph that ends on a colon and puts the culprit on the next line, or a sentence that withholds its noun to force a break. State the finding where you have it. The colon is earned when what follows is a list, a definition, or a code block. Adapted from declauding entry 8.
 
 ### Launch-copy dramatic introductions
 - "Enter Flowdesk." / "Meet Flowdesk, your new favorite treasury dashboard" / "Say hello to Flowdesk" / "Think Notion meets Figma" - the default LLM shape for product and launch posts, near-deterministic in short social copy. The move introduces the product like a game-show contestant instead of saying anything about it. Sits next to the stale social-ad tells (unlock, elevate, link in bio), but no other entry names the introduction move itself.
@@ -485,7 +525,7 @@ These slot-fill constructions signal that a sentence was generated, not written.
   - label-prefix openers beyond plot twist: "hot take", "fun fact", "pro tip", "PSA", "unpopular opinion" - with or without the colon
   - "because of course it does"
   - the self-QA volley: "Is it fast? Yes. Is it cheap? Also yes."
-- The tell across all six props is that the drama is outsourced to the prop instead of carried by the content. A post can clear every vocabulary tier and still be wearing this costume, which is exactly why it slips through cleanup.
+- The tell across all six props is that the drama is outsourced to the prop instead of carried by the content. A post can clear every vocabulary tier and still run on these props, which is why it slips through cleanup.
 - Fix: delete the label, wink, or stage business and keep the source's observation. Replace a verdict word with a specific surprise only when the source supplies it; do not invent a reaction.
 - Carve-out: a writer whose established voice runs on these props keeps them - the register is a tell for *imposed* casualness, not a ban on playfulness. Verdict closers, label-prefix openers, the self-QA volley and "because of course it does" need register judgment: the ordinary grumble uses the same form ("The build failed because of course it did."). Source: `welttowelt/stop-slop-refined` ([#108](https://github.com/conorbronsdon/avoid-ai-writing/issues/108)).
 
@@ -557,6 +597,12 @@ These slot-fill constructions signal that a sentence was generated, not written.
 - **Not the ordinary comparative.** "I'd rather fix it than let you inherit the mess" is a preference about work, not an announcement about disclosing. The construction only counts when what follows the frame is the *disclosure itself*.
 - **Judgment-only.** Any pattern tight enough to spare the two carve-outs above misses the tell, and the phrasings are shared with idiomatic disclosure language. Deciding it requires reading whether the clause carries information or only announces that information is coming.
 
+### Announce-then-deliver
+- A counted label with a clipped qualifier, standing in front of the content it names: "One factual note, not fixed:", "Two things I did not do.", "One judgment call left alone.", "The exception, worth restating:". The label carries nothing the content does not, and the reader waits a clause for the subject.
+- Fix: delete the announcement and start with the content. "One factual note, not fixed: X and Y both assert what people generally do. Nothing in the repo supports either." becomes "Two sentences assert what people generally do, and nothing in the repo supports either: X and Y."
+- Earned when the count is navigation over a list the reader will scan: "Three shapes, and the fix differs for each:" ahead of a list of three. The test is whether deleting the label loses anything.
+- Distinct from Narrated candor, which advertises the writer's forthrightness; this one only labels. A writer who uses it once tends to use it throughout, so count the repeats. Treat it as P2. Adapted from declauding entry 38.
+
 ### Acknowledgment loops
 - "You're asking about," "To answer your question," "That's a great question. The..." - the reply restates the prompt before answering. In writing, this is filler: the reader knows what they asked. Just answer.
 - Related pattern: opening a section by summarizing what the previous section said. If the structure is clear, the reader doesn't need a recap.
@@ -576,10 +622,17 @@ These slot-fill constructions signal that a sentence was generated, not written.
 ### Self-labeling significance
 - After listing or describing several items, the writer points back at one and labels it as contrarian / clever / surprising / counterintuitive / key: "That last move is the contrarian one," "This is the interesting part," "That third bullet is the real story," "Here's where it gets clever," "The last bit is the counterintuitive one."
 - The label does the work the content was supposed to do. If a move is genuinely contrarian, the reader recognizes it from the description; if it isn't recognizable without the label, the label is unearned. The pattern reads as the writer auditing their own list to flag which item should matter, instead of writing the list so the right item carries the weight on its own.
-- Distinct from confidence calibration ("Notably," "Interestingly") which front-loads the cue, and from emotional flatline ("What surprised me most," "The most interesting part") which prefaces a single claim. This pattern back-points after the fact, usually as "[that / this / the Xth / the last] [noun] is the [adjective] one."
+- Distinct from confidence calibration ("Notably," "Interestingly") which front-loads the cue, and from Stock reaction framing ("What surprised me most," "The most interesting part") which prefaces a single claim. This pattern back-points after the fact, usually as "[that / this / the Xth / the last] [noun] is the [adjective] one."
 - Significance-adjectives that signal the pattern: contrarian, clever, surprising, counterintuitive, interesting, key, important, unusual, smart, brilliant, real, actual.
 - Fix: cut the labeling sentence and let the explanation that follows do the work directly. Reordering or expanding an item requires structural scope and source-supported detail.
 - Example. Before: "→ Two separate indexes for tiered storage. That last move is the contrarian one. Co-locating related data usually helps cache locality." After: "→ Two separate indexes for tiered storage. Co-locating related data usually helps cache locality." The unsupported label is gone; no reason for splitting the indexes is invented.
+
+- The forward form designates before the content arrives: "the part that matters", "the detail that makes the point", "the leg that answers the actual question". Cut the designation and state the content. Two checks come with it. A sentence built to sound important can be wrong about which thing is important, so compare the designation with the rest of the draft and report a mismatch as a factual question. And emphasis is a budget: the same designation used twice in one piece no longer marks anything. Adapted from declauding entry 3.
+
+### Deferred noun
+- A placeholder where the noun and its number were available: "One thing is not flat.", "Five of those six rows are one cluster. The sixth is not.", "There was just one problem." The sentence points at the content, and the reader goes down a line to collect it.
+- Fix: name the thing, with its number, from what the source gives: "Five legs pass 77 to 81 of the 92. fit-17g passes 62." If the source never names it, flag the gap.
+- Earned when the pointer is ordinary reference to something just named ("the second option is cheaper"). Treat it as P2. Adapted from declauding entry 5.
 
 ### Example restatement
 - A sentence right after an example, a scene, or a number that names what it showed: "This shows the importance of preparation.", "The message was clear:", "It was a lesson in patience." The example already made the point; the label tells the reader how to read it.
@@ -611,7 +664,7 @@ These slot-fill constructions signal that a sentence was generated, not written.
 - Too many headers in short text: more than 3 headings in under 300 words can signal unnecessary scaffolding. Report the structure during ordinary cleanup; merge sections or use prose transitions only when the user's scope permits restructuring.
 - Too many list items: review 8+ bullet points in under 200 words when the material is not genuinely list-shaped. Convert the list to prose only when structural editing is authorized.
 - Formulaic section headers: "Overview," "Key Points," "Summary," "Conclusion," "Introduction" - these name a part of the document rather than its content. During ordinary cleanup, flag an empty label. Rename, merge, or remove headers only when structural editing is authorized, using the source's own subject matter.
-- Headings written for effect: "The decision, on one screen" where a heading that names the section's content ("How the six options compare") would tell a scanning reader something. Rename it to the content when structural editing is authorized; otherwise flag it. Adapted from `blader/humanizer` §20.
+- Headings written for effect: "The decision, on one screen" where a heading that names the section's content ("How the six options compare") would tell a scanning reader something. Rename it to the content when structural editing is authorized; otherwise flag it. The heading tests are under Read the slots first, at the top of this catalog. Adapted from `blader/humanizer` §20.
 - Fragmented headers: a heading followed by a one-line warm-up that restates it ("## Performance", then "Speed matters.") before the real content starts. Cut the warm-up; the heading already did that job. Adapted from `blader/humanizer` P29.
 
 **Editorial decision card: `ec-structure-scope`**
@@ -626,11 +679,12 @@ These slot-fill constructions signal that a sentence was generated, not written.
 - Fix: describe current behavior using implementation and rationale already present in the source. Do not replace change history with an invented data structure, complexity claim, or reason. If the history matters, it belongs in the changelog or commit message when the user's scope permits moving it.
 - Carve-out: documents that are inherently version-scoped - changelogs, release notes, migration guides, decision records - narrate change correctly and stay unflagged. Adapted from `blader/humanizer` P30.
 - The same move without a diff: text that narrates how it was made or how to read it. Method narration: "generated from", "compiled from", "anything we could not confirm is flagged rather than guessed". Legend narration the reader can already see: "the table below compares", "this section is organized by owner". Keep a source credit the reader can follow and a caveat that changes what the reader should do. Cut the account of how the text was made, and state a convention only when the reader cannot infer it, once. Before: "The figures below are drawn from each vendor's published pricing; anything we could not confirm is flagged rather than guessed." After, using only facts the table already holds: "Prices are each vendor's published rate. Two vendors publish nothing; call them." Adapted from `blader/humanizer` §25.
+- The document-scale form: a README that tells its own history (how a section came to be, what was ported from where, what an earlier version got wrong). Readers come to a README for the current state. Move the history to the changelog or the commit message when the scope permits; otherwise flag it. Text can also lean on an earlier version with no marker word at all: for docs you revised right after a change, run the newcomer read in `references/technical.md`. Adapted from declauding entry 34.
 
 ### Performed-insight phrases
-- A family of essayist tics that announce profundity instead of delivering it: "sit with that for a moment", "that's not nothing", "you already know the answer", "the punchline is", "worth naming", "don't take my word for it", "that's the whole point", "is the entire business model", "that's the part nobody mentions", "the only metric that matters", "X is dead; long live X", "that's why it mattered", "that distinction matters", the sentence-initial "Turns out", and staged discoveries that frame a judgment as a twist the writer found ("the recording turned out to be the least interesting part", "the real story was"; "what surprised me most" is covered under emotional flatline). Each stages a reveal; none adds a fact.
+- A family of essayist tics that announce profundity instead of delivering it: "sit with that for a moment", "that's not nothing", "you already know the answer", "the punchline is", "worth naming", "don't take my word for it", "that's the whole point", "is the entire business model", "that's the part nobody mentions", "the only metric that matters", "X is dead; long live X", "that's why it mattered", "that distinction matters", self-grading ("earned, not asserted", "that is what the data shows", "a distinction worth keeping separate"), the sentence-initial "Turns out", and staged discoveries that frame a judgment as a twist the writer found ("the recording turned out to be the least interesting part", "the real story was"; "what surprised me most" is covered under Stock reaction framing). Each stages a reveal; none adds a fact.
 - One hit can be a stylistic choice - several in one piece is a tell. In short social copy (a post of a few sentences), one staged discovery that carries the post's payoff is enough to fix: it usually stands in for a concrete claim the post never makes. Fix: state the source's claim without the announcement. Replace "That's not nothing" with a size only when the source supplies one; remove "the punchline is" without inventing a new point.
-- Carve-out: quoted speech and genuinely comedic writing, where a punchline is literal. Preserve an essay title or supported contrast in "X is dead; long live Y" form when it names the argument; do not flag the wording alone. "The punchline" and "worth naming" also have legitimate uses; read before flagging. Source: Simon Willison's [LLM cliché highlighter](https://tools.simonwillison.net/llm-cliche-highlighter); "that distinction matters" is from `blader/humanizer` §2.
+- Carve-out: quoted speech and genuinely comedic writing, where a punchline is literal. Preserve an essay title or supported contrast in "X is dead; long live Y" form when it names the argument; do not flag the wording alone. "The punchline" and "worth naming" also have legitimate uses; read before flagging. A "which is why" that introduces a consequence the reader has not seen yet is new information and stays, and "the only X" is fine as a real count of one over a named set ("the only one of the six runs that finished"). Source: Simon Willison's [LLM cliché highlighter](https://tools.simonwillison.net/llm-cliche-highlighter); "that distinction matters" is from `blader/humanizer` §2. The self-grading phrases and the last two carve-outs are from declauding entries 13, 50, and 51.
 
 ### Negation chains
 - Two or more "no …" items in a row ("No fluff, no filler, no jargon."), two or more "didn't …" clauses stacked for rhythm ("It didn't ask. It didn't wait."), and the negated-then-repeated verb ("Don't call it a pivot. Call it a correction."). The chain performs decisiveness; the items are rarely load-bearing.
@@ -714,7 +768,7 @@ A very low TTR is not by itself proof of AI authorship - narrow topics, technica
 
 ### When to rewrite from scratch vs. patch
 
-Five or more justified vocabulary findings across multiple categories, three or more distinct pattern categories, and uniform sentence or paragraph structure can support a structural diagnosis. Report that diagnosis during ordinary cleanup and patch only the authorized spans. Rebuild from the source's core point only when the user explicitly permits broad restructuring; pattern density does not supply that permission or prove that the structure is AI-generated.
+Five or more justified vocabulary findings across multiple categories, three or more distinct pattern categories, and uniform sentence or paragraph structure can support a structural diagnosis. Report that diagnosis during ordinary cleanup and patch only the authorized spans. Rebuild from the source's core point only when the user explicitly permits broad restructuring; pattern density does not supply that permission or prove that the structure is AI-generated. If you cannot state the draft's point in one sentence, that is the same diagnosis from the other side: report it and ask the author for the point (step 3 of the workflow in `SKILL.md`).
 
 ---
 
@@ -728,7 +782,7 @@ Pass an optional context hint to adjust rule applicability and thresholds. If no
 **`blog`** - Default. Standard long-form prose. All rules apply at full strength.
 **`technical-blog`** - Long-form with code, architecture, APIs. Technical terms get a pass.
 **`investor-email`** - High-trust audience. Tighten everything; promotional language is the biggest risk.
-**`docs`** - Documentation, READMEs, guides. Clarity over voice.
+**`docs`** - Documentation, READMEs, guides. Clarity over voice. Also read `references/technical.md`.
 **`casual`** - Slack messages, internal notes, quick replies. Only catch the worst offenders.
 **`fiction`** - Stories, scenes, scripts, fan fiction. It is not a column in the tolerance matrix below: `references/fiction.md` lists every rule that changes and the tells fiction adds.
 
@@ -762,6 +816,7 @@ Rules not listed in the table apply at full strength across all profiles.
 | Moral-adjective category errors | strict | strict | relaxed | strict | relaxed | skip |
 | Invented contrast-pair mirroring | strict | strict | relaxed | strict | relaxed | skip |
 | Subjectless fragments and agentless passives | relaxed (short-form fragments are the register) | strict | relaxed | strict | skip (fragment lists are docs) | skip |
+| Headings as labels | skip | relaxed (a claim headline is the author's call) | strict | relaxed | strict | skip |
 
 **Technical-blog word table exceptions:** These terms have legitimate technical meaning and should not be flagged in technical context: `robust`, `comprehensive`, `seamless`, `ecosystem`, `leverage` (when discussing actual platform leverage/APIs), `facilitate`, `underpin`, `streamline`, and the noun `harness` in established terms such as `test harness`. Still flag ornamental uses and the listed senses of `delve`, `tapestry`, `beacon`, `embark`, `testament to`, and `game-changer`; `harness` as a stock verb remains subject to its normal rule.
 
@@ -779,7 +834,7 @@ When no context is specified, infer from these signals:
 | Code blocks, API references, or technical architecture | `technical-blog` |
 | Salutation ("Hi [name]", "Dear") + investor/fundraising language | `investor-email` |
 | Step-by-step instructions, parameter docs, README structure | `docs` |
-| Dialogue lines, named characters acting, past-tense narration, scene breaks | `fiction` (read `references/fiction.md`) |
+| A story, a scene, or a script: invented characters acting, dialogue lines, scene breaks | `fiction` (read `references/fiction.md`) |
 | No strong signals | `blog` for audit coverage; do not force borderline context-dependent edits |
 
 When the inferred profile materially affects a finding, say which profile you used and why. The user can override it.
@@ -811,10 +866,16 @@ Each profile is a set of concrete targets, not a vibe:
 
 ---
 
+## Pattern maintenance
+
+After a review, compare any novel candidate against the existing catalog. Add a pattern only when it is concrete, reusable, distinct from existing rules, and supported: two real texts in front of you show it, or a reliable cited source reports it. A single sighting goes in a `Candidate pattern updates` note, because an entry written from one sighting matches that phrase and misses its paraphrases. Include a real before and after, pass conditions, and a carve-out to limit false positives. Try the rule on a page you know a person wrote; a rule that fires there is too broad. Do not mutate an installed/shared copy of this skill silently. If the active environment permits writing and skill maintenance is in scope, update the local file and record the version, date, and change in `CHANGELOG.md`; otherwise report a `Candidate pattern updates` note for review. Never promote one phrase or one user's style into a universal ban without evidence.
+
+---
+
 ## Return to the output contract
 
 After applying this catalog, follow the `Output format` section in `SKILL.md` for the requested mode. Normal cleanup returns one Final rewrite, an optional Changes
-summary, and Verification; a separate Issues found section requires a requested
+summary, and Verification where `SKILL.md` calls for it; a separate Issues found section requires a requested
 detailed audit. Put protected and intentional residuals in Verification.
 Identify the applicable patterns retained in protected passages and why they
 remain; a list of protected region types alone is not a residual report.

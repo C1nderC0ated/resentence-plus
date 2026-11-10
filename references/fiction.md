@@ -1,6 +1,6 @@
 # Fiction
 
-Read this file when the text is a story, a scene, a script, or fan fiction: dialogue lines, named characters acting, past-tense narration, scene breaks. For fiction it overrides the tolerance matrix in `references/patterns.md`. The editing contract in `SKILL.md` still governs everything; in a story, the author's voice and the story's own facts are what it protects.
+Read this file when the text is a story, a scene, a script, or fan fiction: invented characters acting, dialogue lines, scene breaks. A true anecdote in an article is not fiction. For fiction it overrides the tolerance matrix in `references/patterns.md`. The editing contract in `SKILL.md` still governs everything; in a story, the author's voice and the story's own facts are what it protects.
 
 Fiction differs from the prose the catalog was built on in two ways. It uses several of the catalog's tells on purpose, so those rules relax. And it has tells of its own that no word list catches, because every word in them is ordinary.
 
@@ -17,7 +17,7 @@ Fiction differs from the prose the catalog was built on in two ways. It uses sev
 | Word tiers | Apply them in narration. In dialogue, keep any word the speaker would use. | A character can say "robust"; in narration, "tapestry" is the narrator's choice, and the catalog's reasons apply to it. |
 | Em dashes | The rule in `SKILL.md` holds: none in English prose. Break off speech with an ellipsis or recast the line. Russian dialogue dashes are required punctuation. | The rule is about punctuation, not genre. |
 
-Every other catalog rule applies to narration as written, and to dialogue only where the speaker would not plausibly talk that way.
+Every other catalog rule applies to narration as written, and to dialogue only where the speaker would not plausibly talk that way. The edit check in `SKILL.md` applies too: dialogue is the author's prose, not a quotation, so check names, numbers, and the story's facts.
 
 ## Tells fiction adds
 

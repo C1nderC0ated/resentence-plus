@@ -5,15 +5,16 @@
 | Source | Used for | License |
 | --- | --- | --- |
 | [Avoid AI Writing](https://github.com/conorbronsdon/avoid-ai-writing) v3.38.0 with its catalog changes through 2026-11-03, by Conor Bronsdon | Edit contract, modes, severity tiers, output rules; the pattern catalog, decision cards and profiles in `references/patterns.md` | MIT |
-| [The Humanizer](https://github.com/adarsh-nellore/cursor-skills/tree/main/the-humanizer) v2.4, by Crazy Marketer | Universal, LinkedIn, email and Slack markers, originality checks, review scoring (`references/channels.md`) | None found |
+| [The Humanizer](https://github.com/adarsh-nellore/cursor-skills/tree/main/the-humanizer) v2.4, by Crazy Marketer | Universal, LinkedIn, email and Slack markers, originality checks, review scoring (`references/channels.md`). Its platform numbers are treated as unverified | None found |
 | [Use conversational language](https://github.com/eai-org/agent-toolkit/tree/main/skills/use-conversational-language) v1.12, by Engineering in the age of AI | Conversational writing, developer messages, code comments, commit messages (`references/conversational.md`) | MIT |
-| [anti-slop](https://github.com/miqdadbadjuber/anti-slop) by Miqdad Badjuber | Copywriting and evidence rules (`references/channels.md`) | MIT |
+| [anti-slop](https://github.com/miqdadbadjuber/anti-slop) by Miqdad Badjuber | Copywriting and evidence rules (`references/channels.md`). Its UI rules are left out | MIT |
+| [declauding](https://github.com/oaustegard/claude-skills) 0.13.2, by Oskar Austegard | The stating-or-staging test, the check on what an edit did, the slot pass, the rules for contradictions, embedded use and detect-mode findings (`SKILL.md`); `references/technical.md`; catalog entries marked `declauding`. Its scripts, model profiles and annotated HTML mode are left out | MIT |
 | [Humanizer](https://github.com/blader/humanizer) by Siqi Chen | Patterns marked `blader/humanizer` in the catalog, including four added in 1.3.0 | MIT |
 | [humanizer](https://github.com/brandonwise/humanizer) by Brandon Wise | Vocabulary tier research | MIT |
 | [humanizer-skill](https://github.com/Aboudjem/humanizer-skill) by Adam Boudjemaa | Patterns marked `Aboudjem/humanizer-skill` in the catalog | MIT |
 | [stop-slop-refined](https://github.com/welttowelt/stop-slop-refined) | Patterns credited to `welttowelt/stop-slop-refined` in the catalog | MIT |
 
-The catalog also credits Simon Willison's [LLM cliché highlighter](https://tools.simonwillison.net/llm-cliche-highlighter) (from simonw/tools, Apache-2.0), a [post by Charity Majors](https://charity.wtf/p/confessions-of-an-unrepentant-slop), and tropes.fyi. Its frequency counts come from Avoid AI Writing's exploratory counts on the [HAP-E corpus](https://huggingface.co/datasets/browndw/human-ai-parallel-corpus); no corpus text is included.
+The catalog also credits Simon Willison's [LLM cliché highlighter](https://tools.simonwillison.net/llm-cliche-highlighter) (from simonw/tools, Apache-2.0), a [post by Charity Majors](https://charity.wtf/p/confessions-of-an-unrepentant-slop), and tropes.fyi. Its frequency counts come from Avoid AI Writing's exploratory counts on the [HAP-E corpus](https://huggingface.co/datasets/browndw/human-ai-parallel-corpus); no corpus text is included. `references/technical.md` cites two sources by way of declauding: Clark, Martin and Mahowald, [Why is AI-generated language so hard to understand?](https://arxiv.org/abs/2610.29162) (2026), and Louis Abraham's [load-bearing](https://github.com/louisabraham/load-bearing) analysis of pull request descriptions. No text or data from either is included.
 
 Written for this skill: the Russian-language rules (`references/russian.md`), the fiction rules (`references/fiction.md`), `translate` mode, and the context-fit check. The guidance on officialese follows Корней Чуковский (*Живой как жизнь*, 1962) and Нора Галь (*Слово живое и мёртвое*).
 
@@ -22,6 +23,7 @@ Written for this skill: the Russian-language rules (`references/russian.md`), th
 Copyright (c) 2026 Conor Bronsdon (Avoid AI Writing)
 Copyright (c) 2026 Engineering in the age of AI (agent-toolkit: Use conversational language)
 Copyright (c) 2026 Miqdad Badjuber (antislop)
+Copyright (c) 2025 Oskar Austegard (claude-skills: declauding)
 Copyright (c) 2025 Siqi Chen (Humanizer)
 Copyright (c) 2026 Brandon Wise (humanizer)
 Copyright (c) 2026 Adam Boudjemaa (humanizer-skill)

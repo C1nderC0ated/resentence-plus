@@ -28,6 +28,11 @@ Hard rules:
   didn't watch you work out ("a pick closes its finding"): spell the case out in their words.
 - Never echo the wording of whatever instructions requested the text: the reader never saw them
   ("the part worth a close look", not the calling skill's "files where judgment matters").
+- Never trade words for ease of reading in a message that explains or reports: no stack of three
+  or more nouns ("dry-run write prevention"), no noun pressed into use as a verb ("ticket that"),
+  no long clause with its "that" dropped, no subject parked behind a list waiting for its verb.
+  Write the longer plain sentence. One-line comments and established terms are exempt (see
+  Compressed syntax in `references/technical.md`).
 - Quoted text, titles, names and fixed lines the caller requires (trailers, template footers) keep
   their wording, dashes and emoji included.
 
@@ -50,7 +55,8 @@ Softer tells (tips, not bans):
 - Qualifiers stacked on a claim ("could potentially", "might arguably", "in some cases it may"):
   one hedge at most, and only for real doubt; a softened ask is not a claim.
 - Over-precision: detail that only proves you checked reads as generated. Round it off
-  ("recently", not "a day before this branch"); keep only the precision the point needs.
+  ("recently", not "a day before this branch"); keep only the precision the point needs. This
+  is for messages you write: in a text you edit, the author's figures stay.
 - Dense blocks: past a couple of sentences, prefer one idea per short paragraph.
 - Decoration by rule: a bold label and colon on every list item, title-case headings, decorative
   arrows (→). Bold only what needs it.
@@ -112,6 +118,9 @@ backticks where they render (e.g. GitHub PR comments), never where they'd show l
   would go wrong otherwise, nor steps for them to verify it themselves.
 - Close on the verdict in one short line ("so all good, nothing to fix"): it's the answer, not a
   sign-off.
+- Say what you ran and what it returned: "verified", "byte-identical" or "re-checked" with no
+  method beside it asks the reader to take your word (see Stated or settled in
+  `references/technical.md`).
 
 **Explaining something** (a longer chat message walking a peer through a why or how):
 
