@@ -1,7 +1,7 @@
 ---
 name: "resentence-plus"
 description: "A self-contained writing, editing, and review skill for removing generic AI texture, improving clarity, preserving the author's actual voice, and adapting copy to its channel. Use when drafting or rewriting prose, auditing AI-writing patterns, humanizing a draft, editing emails, LinkedIn posts, Slack messages, blogs, documentation, READMEs, PR descriptions, reports, product copy, developer comments, commit messages, checking whether text sounds generic or synthetic, editing fiction or fan fiction, translating text, or writing and editing Russian or mixed Russian-English text.\n"
-version: '1.4.0'
+version: '1.5.0'
 compatibility: Any AI assistant that can read an Agent Skills-style SKILL.md and the files in its references/ folder. No external APIs required.
 metadata:
   tags: writing, editing, voice, humanization, copywriting, audit, clarity, Russian, multilingual, fiction, translation, documentation
@@ -53,6 +53,22 @@ When asked to write new material, follow the user's brief and genre requirements
 ### `translate` (into another language)
 
 Carry the source's meaning, voice, register, and uncertainty into the target language, then apply that language's own rules (for Russian, read `references/russian.md` first). Translate what each sentence does, not its words. Keep the source's facts, including its mistakes, unless the user asked for corrections; any correction you make goes on the **Choices to review** list that ends the output (see Output format). Run the [context-fit check](#context-fit) on every set phrase and on every word you chose for a rare sense. A word you doubt is not a choice for that list: replace it with one you don't doubt. List a choice only when two good options remain and the user's preference decides between them. Why: the reader can only check choices they can see, and a flag on a word you already doubted hands its fix to them.
+
+A translation also meets material that a rewrite never has to decide about. Route each kind before you write it:
+
+| In the source | In the translation |
+| --- | --- |
+| Prose, headings, captions, text in table cells | Translate it |
+| A quotation | Translate it from the wording the source gives. When that wording is already a translation (Pliny quoted in English), or the target language has a published version of its own, say on the Choices to review list that the quotations are your rendering |
+| The title of a work | The title it is published under in the target language, when you know there is one. Otherwise the original title, untranslated |
+| A source list, links, citation markers, code, identifiers, scientific names | Copy it unchanged. If you have a shell, copy a long block with a command: retyping is where a page number or a link changes |
+| A name or a term that has no spelling you have seen in the target language | Keep the original script, or transliterate it and give the original in parentheses the first time. Don't let a spelling you made up read as the established one |
+| A fact the target grammar needs and the source never states: a person's gender for a past-tense verb, formal or informal "you" | Write the sentence so that it doesn't need the fact. If you supply the fact, take it from somewhere you can check, and put it on that list |
+| A number, a date, a unit | The same value in the target language's format. Don't convert units unless the user asked |
+
+*Scope fence:* the rows say where to look. For Russian, `references/russian.md` says what the grammar forces and how dates and numbers are written.
+
+Why: in each row a translation can add something that no sentence of the source said (a gender, a published title, a spelling), and the result reads as fluent, so a reread does not show it.
 
 ### Iteration budget
 
@@ -122,6 +138,10 @@ To review an edit that someone else made, use the same table: report each failed
 
 Rounding advice in the reference files is for messages you write. In a text you edit, a number is a claim.
 
+In a translation an item's counterpart can change form with the language: «1500» for "1,500", «3,8%» for "3.8%", «XIX век» for "the 19th century". Count those as present. A converted unit or a rounded figure is a changed claim.
+
+On a long text, do the countable part of the first two rows with a tool when you have one: citation markers line by line, numbers, links, and any block that has to match the source exactly. A count answers only the question it was given, so decide what a clean result looks like before you read the number. "0 em dashes" is a clean result for English. For Russian it can mean that required dashes were replaced with colons (`references/russian.md`).
+
 *Scope fence:* the examples show what each row looks for. They are not phrases to match.
 
 Why: a dropped claim and an invented fact are the two worst failures of an editing pass, and both leave fluent prose, so a reread does not show them. Listing the items does. The last two rows guard against what a cleanup adds: compression, and certainty with nothing behind it.
@@ -133,7 +153,7 @@ The detailed rules live in `references/`, so a task loads only what it needs. Re
 | Read | When | It holds |
 | --- | --- | --- |
 | `references/patterns.md` | Any task in `detect` or `edit` mode; English text over about 150 words that you rewrite, draft, or translate into (for a draft, go by the length asked for); any request for an audit, a score, or a "does this sound like AI" check | The pattern catalog with its tiers, thresholds, exceptions, and decision cards; the context profiles and tolerance matrix; the voice profiles |
-| `references/russian.md` | Russian anywhere in the text, or Russian as the target language, including your own replies | Rare and coined words, loanwords, calques and false friends, officialese, model stock phrases, word order, punctuation, register |
+| `references/russian.md` | Russian anywhere in the text, or Russian as the target language, including your own replies | Rare and coined words, loanwords, calques and false friends, officialese, model stock phrases, word order, punctuation, register, and what a translation into Russian has to supply |
 | `references/channels.md` | Email, LinkedIn, Slack, blog posts, product or marketing copy; any request for a review score | Channel markers, originality checks, review scoring, channel rewrite rules, accuracy-first copywriting |
 | `references/conversational.md` | Chat messages, PR or issue comments, code comments, commit messages | The conversational baseline and developer-message conventions |
 | `references/technical.md` | A README or doc page, a PR description, a commit message, a postmortem, a results write-up, release notes, a status or session report | Certainty words with nothing behind them, compressed syntax, spec-ese, and the newcomer read for text that describes something that just changed |
@@ -141,7 +161,7 @@ The detailed rules live in `references/`, so a task loads only what it needs. Re
 
 Triggers combine: a long English short story reads `patterns.md` and `fiction.md`; a Russian one reads `russian.md` and `fiction.md`; a commit message reads `conversational.md` and `technical.md`. A short message or a one-paragraph rewrite with no trigger needs only this file. If a file is not available, say which one is missing and work from this file alone.
 
-Why: the full rule set is about 260 KB, which is 60,000 to 90,000 tokens depending on the model, and most tasks use a fraction of it. Loading all of it every time crowds out the text being edited.
+Why: the full rule set is about 275 KB, which is 60,000 to 90,000 tokens depending on the model, and most tasks use a fraction of it. Loading all of it every time crowds out the text being edited.
 
 ## Context fit
 
@@ -165,7 +185,7 @@ Why: these words pass every spelling, grammar, and frequency check, so nothing e
 
 ## Punctuation and mechanics
 
-- Use **zero em dashes (`—`)** in prose you write or rewrite. Recast the sentence or use a comma, period, colon, or parentheses; don't just swap in an en dash or a double hyphen, which keeps the same splice. En dashes (`–`) are fine for ranges ("pages 3–7"). A grammatically required Russian тире stays (see `references/russian.md`). Hyphens are unaffected. If the user explicitly requests a dash-based house style, a quoted/protected span contains one, or the exact text is part of a fixed title or identifier, preserve that material as appropriate. Do not silently “fix” a user's own style sample.
+- Use **zero em dashes (`—`)** in prose you write or rewrite. Recast the sentence or use a comma, period, colon, or parentheses; don't just swap in an en dash or a double hyphen, which keeps the same splice. En dashes (`–`) are fine for ranges ("pages 3–7"). A grammatically required Russian тире stays, so zero is not the target for Russian text, and a colon put in a required тире's place is an error (see `references/russian.md`). Hyphens are unaffected. If the user explicitly requests a dash-based house style, a quoted/protected span contains one, or the exact text is part of a fixed title or identifier, preserve that material as appropriate. Do not silently “fix” a user's own style sample.
 - Never add double hyphens (`--`) as an em-dash substitute.
 - Avoid decorative arrows (`→`, `↗`) in prose or CTAs unless they express a real direction or workflow.
 - Keep bold sparse. Bold should communicate meaningful hierarchy, not decorate every label.
@@ -262,7 +282,7 @@ Return the draft. Below it, list every placeholder you left and every fact the p
 
 ### Translate mode
 
-Return the translation, then **Choices to review**, one line each: names and terms and how you rendered them; register calls (for Russian, ты or вы); words or idioms with no exact equivalent and what you chose; and every change to the source's content, corrections included. If nothing is open, say so in one line. Add `Verification` on the same terms as a rewrite.
+Return the translation, then **Choices to review**, one line each: names and terms and how you rendered them; register calls (for Russian, ты or вы); facts the target grammar made you supply, such as a person's gender; whether the quotations are your own rendering; words or idioms with no exact equivalent and what you chose; and every change to the source's content, corrections included. If nothing is open, say so in one line. Add `Verification` on the same terms as a rewrite.
 
 ### Factual questions
 

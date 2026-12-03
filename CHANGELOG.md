@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.0 (2026-12-03)
+
+These changes come from one job: translating an English research report of about 250 lines, with 180 citation markers and a 52-entry source list, into Russian.
+
+- `translate` mode in `SKILL.md` has a routing table for material that a rewrite never has to decide about: quotations, titles of works, source lists and citation markers, names and terms with no established spelling, numbers and units, and facts the target grammar needs that the source never states.
+- `references/russian.md` has a new section, Translating into Russian. A past-tense verb, a declined surname, and «я нашёл» each assert a person's gender. The translation asserted it for five people whose gender the report never gives, and none of them was on its review list.
+- Dashes: a colon put where a тире is required is now named as an error next to «является», and a long Russian text with no тире is a prompt to look for the ones that were avoided. The translation had two such colons, and its tool check reported "0 em dashes" as a clean result.
+- Coined words: the check now covers adjectives built from a name or a loanword («афродизиакальный»), and spellings that read as another word («лазер» for Latin *laser*, «уже» for "narrower").
+- False friends and calques: evidence and «доказательство», anecdote and «анекдот», thesis and «диссертация», "this suggests that" and «это предполагает, что».
+- Conventions: Roman numerals for centuries, «до н. э.», «ок.», «и др.», and ranges written in full.
+- The edit check says how to count a translated item whose form changed ("1,500" and «1500»), and to do the countable rows with a tool on a long text when one is available.
+- The Choices to review list now includes the facts that the target grammar made the translator supply, and whether the quotations are the translator's own rendering.
+
 ## 1.4.0 (2026-11-10)
 
 - Added `references/technical.md` for READMEs, docs, PR descriptions, commit messages, and reports. It covers certainty words that have no evidence beside them, compressed syntax, spec-ese, and a newcomer read for text that describes something that just changed.

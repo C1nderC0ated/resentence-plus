@@ -15,7 +15,7 @@ The skill is a short `SKILL.md` plus six reference files that the agent reads on
 - **A context-fit check.** It catches words and set phrases that are correct but wrong for the scene, such as «задраили люки» ("battened down the hatches") on a wreck that no longer floats.
 - **Fiction.** It relaxes the catalog rules that misfire on deliberate story pacing, and adds checks for stock comparisons, a summary where a scene should be, and invented facts about an existing canon.
 - **Context and voice profiles.** A context profile sets which rules apply and how strictly: LinkedIn, blog, technical blog, investor email, docs, casual, fiction. A voice profile sets how the result should sound: casual, professional, technical, warm, blunt, or matched to a writing sample. The skill infers both, and you can name either.
-- **Russian.** Rare and coined words, rare senses of common words, needless loanwords, calques and false friends, officialese, and the Russian rules for dashes and commas.
+- **Russian.** Rare and coined words, rare senses of common words, needless loanwords, calques and false friends, officialese, the Russian rules for dashes and commas, and the facts a translation into Russian has to supply, such as a person's gender.
 
 A pattern match is not evidence that a machine wrote something, and the skill says so. Don't use it to accuse anyone of using AI.
 
@@ -46,7 +46,7 @@ A rewrite comes back as the revised text, a short list of what changed, and a no
 | `references/conversational.md` | Chat, PR comments, code comments, commit messages |
 | `references/fiction.md` | Stories, scenes, scripts, fan fiction |
 
-Loading costs context. `SKILL.md` is about 37 KB and the seven files together about 263 KB. In tokens that is roughly 9,000 to 13,000 for `SKILL.md` and 60,000 to 90,000 for everything, depending on the model's tokenizer.
+Loading costs context. `SKILL.md` is about 40 KB and the seven files together about 274 KB. In tokens that is roughly 9,000 to 13,000 for `SKILL.md` and 60,000 to 90,000 for everything, depending on the model's tokenizer.
 
 ## Install
 

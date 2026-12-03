@@ -8,7 +8,7 @@ Apply this file whenever the text is in Russian or mixes Russian and English, in
 
 | You are about to write… | Check | Usual fix |
 |---|---|---|
-| A noun or verb you built from a root plus a suffix (-ость, -ние, -ация, -ируемость, -ировать), or one you can't recall seeing in ordinary prose | Would a native speaker say it out loud in this register? If you can't confirm it, assume not | A phrase built on a common verb: «проверенность» → «это проверено» |
+| A noun, verb, or adjective you built from a root plus a suffix (-ость, -ние, -ация, -ируемость, -ировать; an adjective in -ский, -овый, -альный, or -носный from a name or a loanword), or one you can't recall seeing in ordinary prose | Would a native speaker say it out loud in this register? If you can't confirm it, assume not | A phrase built on a common verb or on the noun: «проверенность» → «это проверено», «афродизиакальное действие» → «действует как афродизиак» |
 | A verb made from an English root («коммитаю», «зарелизить») | Is it established slang, correctly conjugated, that this author already uses in this register? | The Russian verb or a standard phrase: «делаю коммит», «выпустить» |
 | A Latin- or English-derived word where an everyday Russian word exists («флуктуирует», «имплементировать») | Is this specialist writing for specialists? | The everyday word: «колеблется», «реализовать» |
 | A word that resembles an English one («актуальный», «экспертиза», «декада») | Does it mean the same thing in Russian? Often it doesn't | The real equivalent (see False friends) |
@@ -17,6 +17,9 @@ Apply this file whenever the text is in Russian or mixes Russian and English, in
 | «является», «осуществлять», «данный», «в рамках», «производить» plus a verbal noun | Is this an official document? | A plain verb or «это»: «производит оплату» → «платит» |
 | «Важно отметить», «Стоит подчеркнуть», «Давайте разберёмся» | Does the sentence lose anything without it? | Delete the frame and state the point |
 | A dash | Is it grammatically required here? | Required: keep it as an em dash with spaces. Optional: a comma, colon, or new sentence |
+| A colon after a noun, before the noun or number that says what it is («Кариотип образца: 2n = 22»), anywhere but a list label or a form field | Is the colon standing where a тире is required? | The тире, or a verb: «У образца кариотип 2n = 22» |
+| A past-tense verb, a short-form adjective, or a declined surname for a person, or «я» with a past-tense verb | Does the source say whether this is a man or a woman? | If it doesn't, a form that needs no gender: «Смит считает», «найти не удалось» (see Translating into Russian) |
+| A name or a term you are spelling in Cyrillic yourself | Have you seen this spelling in print? | The original in parentheses the first time, or the original script |
 
 When you aren't sure a word exists or sounds natural, use the plain phrase; it is never wrong. If the word comes from the user's own text and they are a native speaker, keep theirs and flag your doubt instead of replacing it. In text you wrote yourself, a translation included, replace a word you doubt instead of flagging it: a flag hands the fix to the reader.
 
@@ -25,9 +28,11 @@ When you aren't sure a word exists or sounds natural, use the plain phrase; it i
 Russian lets you attach -ость, -ние, -ация or -ировать to almost any root, and the result often looks like an everyday word without being one. Models produce these by analogy with English abstract nouns (-ness, -ability) or by deriving a noun from a participle. The test is usage in this register, not grammar: a word belongs when people use it in this kind of text, not when it can be formed or turns up in a dictionary.
 
 - **Rare or coined abstract nouns.** «проверенность» (for "verifiedness"; it is in dictionaries and in the set phrase «проверенность временем», but reads oddly anywhere else), «отлаживаемость» (for "debuggability"; it turns up in software-engineering texts, not in ordinary prose), «понимаемость» (for "understandability"; the word is «понятность»). Recast with a verb or a common noun: «это проверено», «данные прошли проверку», «проверка»; «удобно отлаживать», «удобство отладки»; «понятность», «насколько это понятно». Identify the actual meaning first; these are not one-to-one swaps.
+- **Coined adjectives.** The same thing happens with -ский, -овый, -альный, and -носный on a place name, a plant, or a loan noun, usually where English had a noun used as a modifier or a compound: «афродизиакальное действие» (for "aphrodisiac effect"), «сильфиеносная Кирена» (for "silphium-bearing Cyrene"; silphium is an ancient spice plant), «сильфиевая степь» (for "the silphium steppe"). Put the noun in a phrase: «действует как афродизиак», «Кирена, родящая сильфий», «степь, где рос сильфий». An adjective from a place name may exist and still be the rarer choice: «из Киренаики» is never wrong.
 - **Established terms that look coined.** Some -ость words are standard in their field: «воспроизводимость», «масштабируемость», «читаемость», «тестируемость», «сопровождаемость», «обоснованность». Keep them where the field uses them. In casual prose a phrase is often still friendlier («можно повторить», «легко читается»).
 - **Specialist words count as unfamiliar.** A real word that only editors, linguists, or physicists use («канцелярит», «флуктуация», «эксплицитный») is, for most readers, as opaque as a coined one. When the reader isn't a specialist, describe the thing in common words instead of naming it with the term.
 - **Rare senses of common words.** A word can be common and still wrong when you mean its rare sense. «Перекинуться» does mean a folk shapeshift («перекинулся волком»), but most readers hear «перекинуться парой слов», "flip over", "defect", or colloquial "die" first, so a wounded shapeshifter who «попыталась перекинуться» reads as trying to die. Write «обратиться». It is also a Slavic folk verb, so it brings the wrong mythology to a creature from another culture (see Context fit in `SKILL.md`).
+- **A spelling that reads as another word.** A transliterated term can land on a common word. Latin *laser*, the juice of the silphium plant, becomes «лазер», and every reader sees the device. Give the original beside it the first time («лазер (*laser*)») or keep the Latin. A native word can do the same: the comparative «у́же» ("narrower") is written «уже», which reads as «уже́» ("already"), so write «более узкие».
 - **When a coined form can stay.** Keep it only when it is an established term in that field, a deliberate part of the author's voice, quoted material, or team slang the user explicitly asked for. Never keep it for its precision: if you can't say it plainly, you haven't pinned down the meaning yet.
 
 Why: a reader who meets an unfamiliar form stops following the sentence and starts decoding the word. For a native speaker it is also an immediate sign that nobody fluent wrote the text.
@@ -60,8 +65,11 @@ A calque copies an English construction word for word. Every word is Russian; th
 | intelligent | интеллигентный (means cultured, well-mannered) | умный |
 | argument (a quarrel) | аргумент (means a point in reasoning) | спор, ссора |
 | pretend | претендовать (means to lay claim to) | притворяться, делать вид |
+| evidence (in research writing) | доказательство (claims proof) | данные, свидетельства, доводы |
+| anecdote (an unverified story) | анекдот (means a joke) | история, рассказ, байка |
+| thesis (a degree paper) | диссертация (a master's degree or higher) | выпускная or квалификационная работа, when the source doesn't name the degree |
 
-Business Russian has started using «экспертиза» for "expertise"; keep it if the author does, but don't introduce it.
+Business Russian has started using «экспертиза» for "expertise"; keep it if the author does, but don't introduce it. «Доказательство» for "evidence" stays in set terms («вещественные доказательства», «доказательная медицина»). Elsewhere it turns a hedged claim into a proved one.
 
 **Calqued constructions:**
 
@@ -73,6 +81,7 @@ Business Russian has started using «экспертиза» for "expertise"; kee
 - "be on the same page" → «быть на одной странице» → «одинаково понимать», «договориться».
 - "That makes sense" as a reply → «Это имеет смысл» → «Понятно», «Логично». «Имеет смысл попробовать» in the sense of "worth trying" is native and stays.
 - "provide" → «предоставлять» everywhere → «давать», «показывать», or a specific verb.
+- "This suggests that…" → «Это предполагает, что…». With a thing as its subject, «предполагает» means "presupposes" or "involves". Write «Это говорит о том, что…» or «Судя по этому, …», and keep the source's hedge.
 - "the" turned into «данный» or «этот». Russian has no articles; drop the demonstrative unless it actually points at something.
 - Possessives translated every time: «Он положил свою руку в свой карман» → «Он сунул руку в карман». Russian leaves out possessives the context already makes clear.
 - Generic "you" in instructions: "If you click X" → «Если вы нажмёте X» is correct but heavy in documentation; «Если нажать X» or the imperative «Нажмите X» reads more naturally.
@@ -133,7 +142,8 @@ Russian punctuation is mostly grammatical rather than stylistic, so the English 
    - in dialogue, at the start of each line and between the speech and the author's words: «— Привет, — сказал он.»
 2. **No dash, even where it looks like the first case:** when the subject is a pronoun («Я программист», not «Я — программист», unless you deliberately stress it), when the predicate has «не» («Это не баг»), and after «тоже», «также», «ведь», or a comparison with «как» («Он тоже врач»).
 3. **The dash is optional or stylistic** (a pause for effect, an aside). Use a comma, a colon, parentheses, or a new sentence instead.
-4. **Never dodge a required dash with «является».** That trades a punctuation rule for officialese. Keep the dash, or rebuild the sentence around an ordinary verb.
+4. **Never dodge a required dash with «является» or with a colon.** «Является» trades a punctuation rule for officialese. A colon after the subject («Наша задача: успеть к пятнице», «Кариотип образца: 2n = 22») is a punctuation error, and it passes a count of dashes. Keep the dash, or rebuild the sentence around an ordinary verb («У образца кариотип 2n = 22»). A label that opens a list item, a table cell, or a form field («Статус: второстепенный кандидат») is not a sentence and keeps its colon.
+5. **No тире at all in a long text is a prompt to check, not a result.** If a Russian text of more than a few paragraphs has none, look for the sentences where you avoided one, and test each against rule 4. Why: `SKILL.md` bans stylistic dashes, and that makes zero look like the goal. The translation that prompted this rule had no тире in about 140 lines, two colons standing where one was required, and a tool check that reported "0 em dashes" as clean.
 
 **Commas.**
 
@@ -145,7 +155,8 @@ Russian punctuation is mostly grammatical rather than stylistic, so the English 
 - Quotation marks are «ёлочки», with „лапки“ for a quote inside a quote. Straight quotes stay in code and in plain-text destinations that need them.
 - Headings use sentence case. Months, days of the week, languages, and nationalities are lowercase: «в среду», «в октябре», «на русском».
 - Numbers in prose take a decimal comma (3,5). Four-digit numbers stay solid (5000); from five digits, group thousands with a non-breaking space (10 000). Code and data keep their own format.
-- Ranges take an unspaced en dash: «2010–2020», «5–7 дней».
+- Ranges take an unspaced en dash: «2010–2020», «5–7 дней». Write the second number in full: "894–95" becomes «894–895».
+- Centuries take Roman numerals («XIX век», «IV–V вв.»). Eras are «до н. э.» and «н. э.», "c." before a date is «ок.», and "et al." is «и др.».
 - «ё»: follow the source. In new text, write ё at least where leaving it out changes or blurs the meaning («всё» and «все», «узнаём» and «узнаем»).
 
 ### Register and address
@@ -153,6 +164,26 @@ Russian punctuation is mostly grammatical rather than stylistic, so the English 
 - Match the source's «ты» or «вы» and keep it consistent. In chat, don't switch to «вы» because the topic became serious.
 - Capitalized «Вы» is a convention for addressing one person politely in a letter or a formal personal message. Don't use it in chat, in documentation, or when addressing several people.
 - Casual Russian chat has its own typed register (lowercase starts, «)» as a smile, clipped phrasing). Keep it when the author writes that way; never fake it.
+
+### Translating into Russian
+
+Russian grammar asks for facts that an English sentence can leave out. A translation that fills them in has added to the source, and nothing on the page shows it. `SKILL.md` has the general rule (the routing table under `translate`); these are the Russian shapes:
+
+| You are about to write… | What it asserts | Do this |
+|---|---|---|
+| A past-tense verb or a short-form adjective for a named person: «Смит собрала», «автор уверен» | That the person is a man, or a woman | If the source doesn't say, use a form with no gender: present tense («Смит считает»), a noun phrase («по выводу Смит»), a plural with the co-authors («Смит и Джонс пишут»). If you supply the gender from outside the source, check it there and put it under Choices to review |
+| A foreign surname that ends in a consonant, in any case but the nominative: «статья Смита», «статья Смит» | Declined, a man. Undeclined, a woman | The same forms. A citation left in its own script («Smith и др.») asserts nothing |
+| «я» with a past-tense verb for the narrator of the text: «я нашёл» | The narrator's gender | An impersonal or present-tense sentence: "I found no assessment" → «оценки найти не удалось» |
+| «ты» or «вы» for "you" | How close the writer and reader are, and whether there is one reader or several | Take it from the source's register, keep it to the end, and list the choice |
+| A pronoun or an agreeing word for a genus or species named in Latin | A grammatical gender, which the Latin name doesn't settle in Russian | Pick one head noun («вид», «растение») and agree with it to the end of the passage |
+
+**Names and terms.** Use the Cyrillic form when Russian already has one: «Плиний Старший», «Феофраст», «Кью». When you would be spelling a person's name yourself, give the original in parentheses the first time («Ален Тувед (Alain Touwaide)») or leave the name in its own script. The authors in a citation can stay in Latin letters («Piwczyński и др., 2018»); that is also the spelling a reader will search for. Species and chemical compounds keep their Latin or English names unless you know the Russian one: «шалфей» for sage, «хлорогеновая кислота» for chlorogenic acid, and no transliteration that you assembled yourself for a compound you have only met in English.
+
+**Quotations and titles.** Pliny quoted in an English report is already a translation, and Russian has published translations of its own. Translate from the English you were given, and say under Choices to review that the quotations are your rendering. A work that has a Russian title takes it («Естественная история», «Птицы» Аристофана). A modern book or paper stays under its original title.
+
+*Scope fence:* the table lists the shapes that one long report produced. Any word that agrees with a person asserts the same thing: a participle, «сам», «один», «должен».
+
+Why: all of these read as ordinary Russian, so neither you nor the reader notices that a fact arrived with the grammar. In the report that prompted this section, the Russian asserted the gender of five people whose gender the English never gives, and none of the five was on the review list.
 
 ### Bilingual terms and mixed technical text
 
@@ -176,6 +207,6 @@ What changed: the frame «Важно отметить, что» is gone; «да�
 
 ### Final pass for Russian text
 
-Before delivering Russian text, reread it once looking only for these shapes, in this order: a word you built or aren't sure of; a common word you mean in a rare sense, or a set phrase from a setting the scene isn't in; an English root with a Russian ending; a false friend from the table; «является», «осуществлять», «данный», «в рамках», and verb-plus-noun splits; a framing opener or summary signpost; every dash, checked against the dash rules. Send each hit through its section above. This reread is a check, not an editing pass under the iteration budget.
+Before delivering Russian text, reread it once looking only for these shapes, in this order: a word you built or aren't sure of, adjectives included; a name or a term you spelled in Cyrillic yourself; a common word you mean in a rare sense, or a set phrase from a setting the scene isn't in; an English root with a Russian ending; a false friend from the table; a past-tense verb, a short-form adjective, or a declined surname for a person whose gender the source doesn't give; «является», «осуществлять», «данный», «в рамках», and verb-plus-noun splits; a framing opener or summary signpost; every dash, checked against the dash rules, and every colon that follows a noun subject. Send each hit through its section above. This reread is a check, not an editing pass under the iteration budget.
 
 Severity in detect mode: coined words, false friends, rare senses, and context misfits are P1, and fix them first because they can change the meaning; model-Russian stock phrases are P1, like their English counterparts; officialese, calques, and punctuation habits are P2.
