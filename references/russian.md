@@ -20,6 +20,7 @@ Apply this file whenever the text is in Russian or mixes Russian and English, in
 | A colon after a noun, before the noun or number that says what it is («Кариотип образца: 2n = 22»), anywhere but a list label or a form field | Is the colon standing where a тире is required? | The тире, or a verb: «У образца кариотип 2n = 22» |
 | A past-tense verb, a short-form adjective, or a declined surname for a person, or «я» with a past-tense verb | Does the source say whether this is a man or a woman? | If it doesn't, a form that needs no gender: «Смит считает», «найти не удалось» (see Translating into Russian) |
 | A name or a term you are spelling in Cyrillic yourself | Have you seen this spelling in print? | The original in parentheses the first time, or the original script |
+| A Russian word for one of the source's own terms (a concept the text defines, a type, a role, a field) | Does the same text, or the code and API it describes, already use that word or its English twin for something else? | A word that is free in this text (see Terms first under Translating into Russian) |
 
 When you aren't sure a word exists or sounds natural, use the plain phrase; it is never wrong. If the word comes from the user's own text and they are a native speaker, keep theirs and flag your doubt instead of replacing it. In text you wrote yourself, a translation included, replace a word you doubt instead of flagging it: a flag hands the fix to the reader.
 
@@ -162,6 +163,16 @@ Russian punctuation is mostly grammatical rather than stylistic, so the English 
 ### Register and address
 
 - Match the source's «ты» or «вы» and keep it consistent. In chat, don't switch to «вы» because the topic became serious.
+- An English source has no «ты» or «вы» to match. Choose by who is addressed, and list the choice:
+
+  | The text addresses | Default |
+  |---|---|
+  | The reader of documentation, a guide, an interface, or a formal email | «вы», lowercase |
+  | One person in an informal chat, or a friend | «ты» |
+  | A prompt the reader will type to an agent or a chatbot | «ты», unless the author's own prompts use «вы» |
+  | A character speaking to another character | What their relationship would have in Russian, which can differ per pair and can change in a scene |
+
+  One text can hold two of these (a guide in «вы» that quotes prompts in «ты»). Keep each consistent inside its own kind.
 - Capitalized «Вы» is a convention for addressing one person politely in a letter or a formal personal message. Don't use it in chat, in documentation, or when addressing several people.
 - Casual Russian chat has its own typed register (lowercase starts, «)» as a smile, clipped phrasing). Keep it when the author writes that way; never fake it.
 
@@ -176,6 +187,29 @@ Russian grammar asks for facts that an English sentence can leave out. A transla
 | «я» with a past-tense verb for the narrator of the text: «я нашёл» | The narrator's gender | An impersonal or present-tense sentence: "I found no assessment" → «оценки найти не удалось» |
 | «ты» or «вы» for "you" | How close the writer and reader are, and whether there is one reader or several | Take it from the source's register, keep it to the end, and list the choice |
 | A pronoun or an agreeing word for a genus or species named in Latin | A grammatical gender, which the Latin name doesn't settle in Russian | Pick one head noun («вид», «растение») and agree with it to the end of the passage |
+
+**Terms first.** Before you translate the first paragraph of a text with terms of its own (documentation, a specification, a paper, a game's rules), list those terms and choose one Russian rendering for each. Then check every rendering against the words that stay in English: identifiers, type names, field names, interface labels, and the text's other terms.
+
+| The rendering… | Do this |
+|---|---|
+| Is the Russian twin of an identifier that names something else («ресурс» for a term, when the API has `resourceType`) | Choose another word. Otherwise one word names two things, and a reader who knows the API takes the wrong one |
+| Is already your rendering of another term on the list | Give each term its own word, and never vary one for style |
+| Has an established Russian form in this field | Use that form, even when another reads better |
+| Is one of two good options, and the reader's preference decides | Pick one, use it throughout, and put it under Choices to review |
+
+Keep the list while you work, and put the terms with a real alternative under Choices to review. If the text is long or will be translated again, offer the list to the user as a glossary.
+
+Why: a term that collides passes every other check in this file, because it is a common, correctly formed word. In the translation that prompted this rule, one such collision survived the final pass and was found only when the translator explained the concept to a native speaker.
+
+**Reviewing a translation that already exists.** When the Russian is already written, by you earlier or by someone else, the work is `detect` or `edit` mode with two sources: the original and the Russian. Do these in order: rebuild the term list from the Russian and run the collision table; run the final pass below; then run the edit check in `SKILL.md` against the original. For someone else's translation, report findings and leave the terms they chose unless one collides or misleads.
+
+**Text addressed to a model.** A prompt, a system instruction, or an agent-instruction block inside a page you are translating does a job when a model reads it, and that job was tested in the source language, if at all. Decide by who will read it:
+
+| The block is… | Do this |
+|---|---|
+| For the reader to copy and send to a model | Leave it in the source language and put a short Russian summary of what it does above it. Translate it only if the user asks, and say that the translated prompt is untested |
+| An example the reader studies and does not run | Translate it like other prose |
+| Read by a model straight from this page | Leave it unchanged, and list it under Choices to review |
 
 **Names and terms.** Use the Cyrillic form when Russian already has one: «Плиний Старший», «Феофраст», «Кью». When you would be spelling a person's name yourself, give the original in parentheses the first time («Ален Тувед (Alain Touwaide)») or leave the name in its own script. The authors in a citation can stay in Latin letters («Piwczyński и др., 2018»); that is also the spelling a reader will search for. Species and chemical compounds keep their Latin or English names unless you know the Russian one: «шалфей» for sage, «хлорогеновая кислота» for chlorogenic acid, and no transliteration that you assembled yourself for a compound you have only met in English.
 
@@ -207,6 +241,14 @@ What changed: the frame «Важно отметить, что» is gone; «да�
 
 ### Final pass for Russian text
 
-Before delivering Russian text, reread it once looking only for these shapes, in this order: a word you built or aren't sure of, adjectives included; a name or a term you spelled in Cyrillic yourself; a common word you mean in a rare sense, or a set phrase from a setting the scene isn't in; an English root with a Russian ending; a false friend from the table; a past-tense verb, a short-form adjective, or a declined surname for a person whose gender the source doesn't give; «является», «осуществлять», «данный», «в рамках», and verb-plus-noun splits; a framing opener or summary signpost; every dash, checked against the dash rules, and every colon that follows a noun subject. Send each hit through its section above. This reread is a check, not an editing pass under the iteration budget.
+Before delivering Russian text, reread it once looking only for these shapes, in this order: a word you built or aren't sure of, adjectives included; a name or a term you spelled in Cyrillic yourself; a common word you mean in a rare sense, or a set phrase from a setting the scene isn't in; an English root with a Russian ending; a false friend from the table; a past-tense verb, a short-form adjective, or a declined surname for a person whose gender the source doesn't give; «является», «осуществлять», «данный», «в рамках», and verb-plus-noun splits; a framing opener or summary signpost; every dash, checked against the dash rules, and every colon that follows a noun subject; and, in a translation, each term on your list against the identifiers and the other terms. Send each hit through its section above. This reread is a check, not an editing pass under the iteration budget.
+
+With a shell, a search finds the shapes that have a fixed spelling, and you read each hit:
+
+```
+grep -nE 'явля[её]тся|осуществля|данн(ый|ая|ое|ые|ого|ой|ых)|в рамках|позволя[её]т|[Вв]ажно отметить|[Сс]тоит (отметить|подчеркнуть)|[Дд]авайте разбер|[а-яё]: [а-яё0-9«]'
+```
+
+The last alternative lists every colon between two Russian words, so most of its hits are correct colons. The search has no pattern for a coined word, a rare sense, a false friend, a gender the grammar supplied, or a term that collides, so zero hits says nothing about those: they need the reread.
 
 Severity in detect mode: coined words, false friends, rare senses, and context misfits are P1, and fix them first because they can change the meaning; model-Russian stock phrases are P1, like their English counterparts; officialese, calques, and punctuation habits are P2.
