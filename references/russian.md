@@ -246,9 +246,9 @@ Before delivering Russian text, reread it once looking only for these shapes, in
 With a shell, a search finds the shapes that have a fixed spelling, and you read each hit:
 
 ```
-grep -nE 'явля[её]тся|осуществля|данн(ый|ая|ое|ые|ого|ой|ых)|в рамках|позволя[её]т|[Вв]ажно отметить|[Сс]тоит (отметить|подчеркнуть)|[Дд]авайте разбер|[а-яё]: [а-яё0-9«]'
+grep -nE 'явля[её]тся|осуществля|данн(ый|ая|ое|ого|ому|ой|ую|ом)([^а-яё]|$)|в рамках|позвол[а-яё]+|[Вв]ажно отметить|[Сс]тоит (отметить|подчеркнуть)|[Дд]авайте разбер|[а-яё]:( [а-яё0-9«]|$)'
 ```
 
-The last alternative lists every colon between two Russian words, so most of its hits are correct colons. The search has no pattern for a coined word, a rare sense, a false friend, a gender the grammar supplied, or a term that collides, so zero hits says nothing about those: they need the reread.
+The last alternative lists every colon between two Russian words or at the end of a line, so most of its hits are correct colons. «данные» and «данных» (data) are left out on purpose. The search has no pattern for a coined word, a rare sense, a false friend, a gender the grammar supplied, or a term that collides, so zero hits says nothing about those: they need the reread.
 
 Severity in detect mode: coined words, false friends, rare senses, and context misfits are P1, and fix them first because they can change the meaning; model-Russian stock phrases are P1, like their English counterparts; officialese, calques, and punctuation habits are P2.

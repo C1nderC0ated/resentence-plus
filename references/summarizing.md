@@ -2,7 +2,7 @@
 
 A summary stands in for a source its reader will not open. Whatever the summary changes, the reader cannot see, and has no way to check. So the rule of this file is: **where the wording is the claim, quote it; paraphrase the rest.**
 
-Compression changes claims in one direction. A careful sentence loses its hedge, its date, and its scope, and comes out harder than its author wrote it. A researcher wrote that a post's star counts "differ from today's snapshot", and added that this was not evidence the author made them up. The relay to the person who had asked said the numbers were "off". A later check showed the counts were right for the post's date. Nothing in the relay was a lie, and each word of it was a reasonable shortening.
+Compression changes claims in one direction. A careful sentence loses its hedge, its date, and its scope, and comes out harder than its author wrote it. A researcher compared the star counts in a post with the live counts and wrote that the difference showed a mismatch with the snapshot taken that day, "not that the author fabricated a historical count". The relay to the person who had asked said the numbers were "off". A second researcher then found the post's figures consistent with its date. The relay contained no lie, and each step of the shortening looked reasonable.
 
 Use this file when you summarize a text, a thread, a meeting, or a paper; when you pass on what a person, a tool, or another agent found; and when you combine several sources into one account.
 
@@ -13,7 +13,7 @@ Go through the source and sort what you are about to carry over:
 | The source sentence holds… | In the summary |
 | --- | --- |
 | A claim that something is wrong, failed, false, missing, or someone's fault | The exact words, in quotation marks, with who said them |
-| A claim with a hedge or a bound: "differs from today's snapshot", "on the two runs that finished", "we could not confirm" | The claim quoted together with its bound. The bound is the part a paraphrase drops |
+| A claim with a hedge or a bound: "a mismatch with this snapshot", "on the two runs that finished", "we could not confirm" | The claim quoted together with its bound. The bound is the part a paraphrase drops |
 | A number, a date, a threshold, a name | The same value with its unit and what it measures. Don't round it, and don't turn "about 40" into "40" |
 | A decision, a commitment, a request, a refusal | The words, with who and when |
 | A term or a definition the source introduced | Quoted once, then used as the source uses it |
@@ -45,7 +45,7 @@ Why: these are the sentences where a paraphrase can be fluent, shorter, and wron
 | "A disagrees with B" | Are both talking about the same thing, at the same date, with the same measure? | Each side quoted. Two counts taken on different days are two measurements, not a dispute |
 | A sentence that settles a disagreement between sources | Is one of them your own earlier text, or closer to how you would have put it? | Both positions and what would settle it, unless the evidence in front of you already does |
 
-Why: each row is a place where the summarizer's own inference arrives in the summary as if the source had said it. In the two syntheses this table comes from, the writer invented a disagreement between two researchers and then resolved it in favour of the one whose work resembled its own. The second time, the writer knew this rule. So when the summary will be acted on and a second reader is available, have a different reader compare it with the sources: a reread by the writer does not catch this.
+Why: each row is a place where the summarizer's own inference arrives in the summary as if the source had said it. This table comes from two syntheses of several researchers' reports. In each, the writer reported a disagreement that the researchers did not have. In the first, it then settled that disagreement in favour of the researcher that ran on the writer's own model family. The second time, the writer knew this rule. So when the summary will be acted on and a second reader is available, have a different reader compare it with the sources: a reread by the writer does not catch this.
 
 ## What to keep, and what to say you left out
 
@@ -53,7 +53,7 @@ Why: each row is a place where the summarizer's own inference arrives in the sum
 - **Keep the proportions, or say you changed them.** If the source spends most of its length on one thing and you gave it a line, say so.
 - **Say what you left out,** in one line at the end: the sections, sources, or kinds of detail that are not in the summary.
 - **Record failures flat,** your own included. "The run failed at step 3 and I restarted it" stays. "After some iteration" does not replace it.
-- **A person is not a pattern.** When you summarize what someone said or how they behaved, give the specific words and moments. A label that covers several people or several occasions ("defensive", "has a mask") is your hypothesis. Say it is, or leave it out.
+- **A person is not a pattern.** When you summarize what someone said or how they behaved, give the specific words and moments. A label that covers several people or several occasions ("defensive", "avoids conflict") is your hypothesis. Say it is, or leave it out.
 
 ## Check the summary
 
@@ -62,7 +62,7 @@ Run the table under Check what the edit did in `SKILL.md`, with the source as th
 | Check | How | If it fails |
 | --- | --- | --- |
 | Quotations | Find each one in the source, as an exact string | Fix it to match, or remove the quotation marks |
-| Hardened claims | For each claim about an error, a cause, or a result, compare its strength with the source's sentence: a lost hedge, a lost date, "some" become "all", "differs" become "is wrong" | Go back to the source's words |
+| Hardened claims | For each claim about an error, a cause, or a result, compare its strength with the source's sentence: a lost hedge, a lost date, "some" become "all", "does not match" become "is wrong" | Go back to the source's words |
 | Speakers | Can each claim be traced to one named source, or is it marked as yours? | Attribute it, or mark it |
 | Disputes | For each "A disagrees with B", find both passages | Quote both, or remove the dispute |
 

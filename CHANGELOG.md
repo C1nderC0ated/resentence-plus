@@ -2,19 +2,19 @@
 
 ## 1.6.0 (2026-12-14)
 
-- New `summarize` mode and `references/summarizing.md`. Where the wording is the claim (an error, a fault, a hedge, a number, a decision), a summary quotes the source and says who is speaking; the rest is paraphrased. The file also covers what the summarizer read, negative claims, disputes between sources, and checks for quotations and hardened claims. It comes from two research syntheses in which a relay turned "differ from today's snapshot" into "the numbers are off" and then reported a disagreement that neither researcher had.
+- New `summarize` mode and `references/summarizing.md`. Where the wording is the claim (an error, a fault, a hedge, a number, a decision), a summary quotes the source and says who is speaking; the rest is paraphrased. The file also covers what the summarizer read, negative claims, disputes between sources, and checks for quotations and hardened claims. It comes from two research syntheses. In the first, a relay turned a mismatch with one day's snapshot into the numbers being "off". In both, the synthesis reported a disagreement that the researchers did not have.
 - Translation, from an English-to-Russian translation of an eight-page software guide that was reviewed with 1.5.0:
   - A terms-first step with a collision check. One rendering was the Russian twin of an identifier that named something else, and it passed every check 1.5.0 had.
   - A path for reviewing a translation that already exists.
   - A routing row for a prompt or instruction block addressed to a model.
   - A default for «ты» or «вы» when the source language has no such choice.
-  - A search command for the Russian final pass, with a note on which shapes it cannot find.
+  - A search command for the Russian final pass, with a note on which shapes it cannot find. On the guide's first-draft pages it returned 64 hits in 1,296 lines, among them both misplaced colons and all three uses of «позволять» that the review had found.
 - The edit check has a row for names or figures that trade places, and asks for a proofread of the seams an edit leaves.
 - Two detector citations in `SKILL.md` now say what their sources measured. Avoid AI Writing corrected both in 3.40.0: Jabarian & Imas tested one open-source detector, and Cheng et al. measured a drop in true-positive rate under detector-guided paraphrasing.
 - Catalog, folded into existing entries: the single trailing participle and the ", which means" tail (Superficial -ing analyses); stock figures where a literal phrase was available (Dressed metaphor); a benefit with an unnamed cost denied, and "less like X, more like Y" (Promotional language); working names used as established terms (Novelty inflation); test matrices and verification history in user docs (Diff-anchored writing); source-availability hedges now lead Cutoff disclaimers. `references/technical.md` has a row for an arrow or a plus sign standing in for a verb.
 - Commit subjects and PR titles stay within about 70 characters.
 - The frontmatter description now opens with the moments to load the skill, not with a description of its contents.
-- Sources: Avoid AI Writing 3.42.0, declauding 0.20.0, Use conversational language 1.16. Not ported: Avoid AI Writing's detector, validator, receipts and structure mode, and its move from zero em dashes to register-based guidance; declauding's linter, design register and claudisms variants; anti-slop's new copywriting patterns.
+- Sources: selected entries from Avoid AI Writing 3.39.0 to 3.42.0 and declauding 0.14.0 to 0.20.0, and one rule from Use conversational language 1.15. Not ported from Avoid AI Writing: the detector, validator, receipts and structure mode; the move from zero em dashes to register-based guidance; the Tier 2 watch words; the additions to notability name-dropping and significance inflation; the minimizer contrasts; and the new rationale for Tier 1A. Not ported from declauding: the linter, the design register, the claudisms variants, and the other changes to its workflow steps. Not ported: anti-slop's new copywriting patterns, and the other changes in Use conversational language 1.13 to 1.16.
 
 ## 1.5.0 (2026-12-03)
 
