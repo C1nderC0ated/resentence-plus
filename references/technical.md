@@ -28,6 +28,21 @@ Where the grounds come from decides the fix:
 
 One adverb that carries a comparison is information; three in a paragraph is a register.
 
+**Say how each result is known.** "The cache is never hit on cold start" reads the same whether you counted it, saw it once, or expect it from the code. In a results write-up, a postmortem, or a status report, give each finding its kind:
+
+| The result was… | Write |
+| --- | --- |
+| Counted | The count with its denominator, and what was counted: "the skill loaded in 0 of 18 runs" |
+| Seen, not counted | That it was seen, and where: "in both sessions I read". No rate, and no "always" |
+| Reasoned from the code or the design, not run | That it is an expectation: "the handler has no retry, so a timeout should surface as a 504; I did not trigger one" |
+| Reported by someone else | Who reported it, and whether you checked |
+
+A small count stays a count: "2 of 3" is not "most runs", and it is not "67%".
+
+A caveat does not take back what a sentence implies. If the sentence says more than you can support, rewrite the sentence; a disclaimer placed after it leaves the first reading in the reader's mind. In one test with a model as the reader, a warmly worded message was still read as a sign that the task could be solved, after an explicit statement that the message was random.
+
+*Scope fence:* the labels are for findings a reader will act on. A changelog line or a one-line reply does not need one.
+
 *Scope fence:* none of these words is banned, and the table is not a blocklist. "Never", "nothing", "refuses", and "silently" are right in sentences that show their grounds. Cutting them on sight removes true claims.
 
 Why: these words borrow finality from places that have procedures for producing it (a proof, a court, a test run). A reader who trusts "re-verified" or "no path reaches" stops checking, and that is the cost when the grounds are missing.
