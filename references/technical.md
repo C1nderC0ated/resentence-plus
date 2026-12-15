@@ -39,8 +39,6 @@ One adverb that carries a comparison is information; three in a paragraph is a r
 
 A small count stays a count: "2 of 3" is not "most runs", and it is not "67%".
 
-A caveat does not take back what a sentence implies. If the sentence says more than you can support, rewrite the sentence; a disclaimer placed after it leaves the first reading in the reader's mind. In one test with a model as the reader, a warmly worded message was still read as a sign that the task could be solved, after an explicit statement that the message was random.
-
 *Scope fence:* the labels are for findings a reader will act on. A changelog line or a one-line reply does not need one.
 
 *Scope fence:* none of these words is banned, and the table is not a blocklist. "Never", "nothing", "refuses", and "silently" are right in sentences that show their grounds. Cutting them on sight removes true claims.
