@@ -2,8 +2,8 @@
 
 ## 1.6.0 (2026-12-14)
 
-- In 18 test relays of two researchers' notes (Sonnet 5.5), the 11 replies written with the skill loaded quoted the notes exactly 5 to 8 times each, and the 7 written without it once each; 9 of the 11 said what they left out, and none of the 7 did. Both groups kept the notes' hedges about equally often, and nobody graded the summaries. Only 5 of the 11 included the `Verification` block.
 - New `summarize` mode and `references/summarizing.md`. Where the wording is the claim (an error, a fault, a hedge, a number, a decision), a summary quotes the source and says who is speaking; the rest is paraphrased. The file also covers what the summarizer read, negative claims, disputes between sources, and checks for quotations and hardened claims. It comes from two research syntheses. In the first, a relay turned a mismatch with one day's snapshot into the numbers being "off". In both, the synthesis reported a disagreement that the researchers did not have.
+- In 18 test relays of two researchers' notes (Sonnet 5.5), the 11 replies written with the skill loaded quoted the notes exactly 5 to 8 times each, and the 7 written without it once each; 9 of the 11 said what they left out, and none of the 7 did. Both groups kept the notes' hedges about equally often, and nobody graded the summaries. Only 5 of the 11 included the `Verification` block.
 - Translation, from an English-to-Russian translation of an eight-page software guide that was reviewed with 1.5.0:
   - A terms-first step with a collision check. One rendering was the Russian twin of an identifier that named something else, and it passed every check 1.5.0 had.
   - A path for reviewing a translation that already exists.
