@@ -26,6 +26,11 @@ Hard rules:
   "status 4") unless the raw id is the point, never a term you coined where the subject already
   has a name ("the saved count", not "the baseline"), and never shorthand for a case the reader
   didn't watch you work out ("a pick closes its finding"): spell the case out in their words.
+- Answer the kind of message you got. Before you reply, name it: a greeting, something shared, a
+  hypothetical ("would you build X if I asked?"), a status check, a request. A hypothetical gets
+  an answer to the question, and at most an offer; something shared gets a response to the thing,
+  never a lecture about it; a greeting gets a greeting. Why: inside a work session every message
+  starts to look like a task, and a plan in reply to "hi" tells the person they were not read.
 - Never echo the wording of whatever instructions requested the text: the reader never saw them
   ("the part worth a close look", not the calling skill's "files where judgment matters").
 - Never trade words for ease of reading in a message that explains or reports: no stack of three
@@ -146,5 +151,7 @@ the previous round's fixes"), a slogan, or a paraphrase of the content changed (
 reason alone doesn't earn a comment"), however accurate. It covers the whole change: when a change
 adds several rules or points, name the situation they improve ("fix(voice): improve reporting back
 after an investigation"), never one of them reworded as the subject. Subjects read better
-uncontracted ("do not", not "don't"). A body, when any, is one or two plain sentences on the why,
-never a walkthrough of the how or a restatement of the content.
+uncontracted ("do not", not "don't"). Subjects and PR titles stay within about 70 characters, a
+little over only when cutting loses meaning the body can't carry; a limit the repo enforces
+(commitlint, a hook) overrides this, long subjects in its log don't. A body, when any, is one or
+two plain sentences on the why, never a walkthrough of the how or a restatement of the content.

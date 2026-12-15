@@ -1,10 +1,10 @@
 ---
 name: "resentence-plus"
-description: "A self-contained writing, editing, and review skill for removing generic AI texture, improving clarity, preserving the author's actual voice, and adapting copy to its channel. Use when drafting or rewriting prose, auditing AI-writing patterns, humanizing a draft, editing emails, LinkedIn posts, Slack messages, blogs, documentation, READMEs, PR descriptions, reports, product copy, developer comments, commit messages, checking whether text sounds generic or synthetic, editing fiction or fan fiction, translating text, or writing and editing Russian or mixed Russian-English text.\n"
-version: '1.5.0'
+description: "A self-contained writing, editing, and review skill for removing generic AI texture, improving clarity, preserving the author's actual voice, and adapting copy to its channel. Use when drafting or rewriting prose, auditing AI-writing patterns, humanizing a draft, editing emails, LinkedIn posts, Slack messages, blogs, documentation, READMEs, PR descriptions, reports, product copy, developer comments, commit messages, checking whether text sounds generic or synthetic, editing fiction or fan fiction, translating text, summarizing a text or relaying what someone else found, or writing and editing Russian or mixed Russian-English text.\n"
+version: '1.6.0'
 compatibility: Any AI assistant that can read an Agent Skills-style SKILL.md and the files in its references/ folder. No external APIs required.
 metadata:
-  tags: writing, editing, voice, humanization, copywriting, audit, clarity, Russian, multilingual, fiction, translation, documentation
+  tags: writing, editing, voice, humanization, copywriting, audit, clarity, Russian, multilingual, fiction, translation, summarization, documentation
 ---
 
 # resentence-plus
@@ -17,7 +17,7 @@ A writing skill for making text clearer, more specific, and more recognizably su
 
 **The test behind the catalog.** Most catalog entries describe one habit: a sentence built so the reader feels a point arrive, where it could state the point. "Here is the part nobody mentions about retries: they double the load" stages its point; "Retries double the load" states it. Ask of any sentence: is it saying the thing, or performing having thought of it? Flat technical prose has its own version, performing having settled it (`references/technical.md`). New phrasings appear faster than a list can grow, so use the catalog's word and phrase lists to find candidates and this test to judge them, including the paraphrase no list has. A sentence that fails the test is still only a candidate until it passes the gates in step 6 of the workflow.
 
-The detailed phrase catalog is calibrated mainly for English. For Russian or mixed Russian-English text, apply the Russian-language rules in `references/russian.md` instead of mechanically translating English-specific patterns. Patterns are review signals, not proof of AI authorship. People write this way too, especially in technical genres, under deadline pressure, in second-language writing, and when following an established house style. Never use a pattern count or a score as the sole basis for a consequential accusation, academic-integrity decision, hiring decision, or attribution claim. A low AI-likeness score can coexist with low information value; a high score does not prove machine authorship. Avoid AI Writing, the project this skill's catalog comes from, cites studies of AI detectors: false-positive rates above 60% for non-native English writers (Liang et al., *Patterns*, 2023), misclassification rates above 70% on open-source detectors (Jabarian & Imas, BFI Working Paper 2025-116, 2025), and an approximately 88% loss in detection accuracy after adversarial paraphrase (arXiv:2506.07001, 2025). Treat these as source-reported findings with bounded methods and populations, not universal detector metrics; verify the original studies before repeating them as external factual claims.
+The detailed phrase catalog is calibrated mainly for English. For Russian or mixed Russian-English text, apply the Russian-language rules in `references/russian.md` instead of mechanically translating English-specific patterns. Patterns are review signals, not proof of AI authorship. People write this way too, especially in technical genres, under deadline pressure, in second-language writing, and when following an established house style. Never use a pattern count or a score as the sole basis for a consequential accusation, academic-integrity decision, hiring decision, or attribution claim. A low AI-likeness score can coexist with low information value; a high score does not prove machine authorship. Avoid AI Writing, the project this skill's catalog comes from, cites studies of AI detectors: false-positive rates above 60% for non-native English writers (Liang et al., *Patterns*, 2023); a false-positive rate of 31% to 78%, depending on genre, for the one open-source detector tested, RoBERTa-base, in a study that found the commercial detectors far more accurate (Jabarian & Imas, BFI Working Paper 2025-116, 2025); and an average 87.88% drop in true-positive rate, at a 1% false-positive rate, under detector-guided paraphrasing (Cheng et al., arXiv:2506.07001, 2025). Treat these as source-reported findings with bounded methods and populations, not universal detector metrics; verify the original studies before repeating them as external factual claims.
 
 ## Instruction priority and conflict resolution
 
@@ -54,6 +54,10 @@ When asked to write new material, follow the user's brief and genre requirements
 
 Carry the source's meaning, voice, register, and uncertainty into the target language, then apply that language's own rules (for Russian, read `references/russian.md` first). Translate what each sentence does, not its words. Keep the source's facts, including its mistakes, unless the user asked for corrections; any correction you make goes on the **Choices to review** list that ends the output (see Output format). Run the [context-fit check](#context-fit) on every set phrase and on every word you chose for a rare sense. A word you doubt is not a choice for that list: replace it with one you don't doubt. List a choice only when two good options remain and the user's preference decides between them. Why: the reader can only check choices they can see, and a flag on a word you already doubted hands its fix to them.
 
+Before the first paragraph of a text that has terms of its own (documentation, a specification, a paper, a game's rules), list those terms and choose one rendering for each. Check each rendering against the words that stay in the source language: identifiers, type names, interface labels, and the other terms. A rendering that is the target-language twin of an identifier naming something else gets replaced. Why: such a word is common and correctly formed, so every later check passes it, and a reader who knows the system takes it for the other thing.
+
+When the translation already exists and you are asked to check or improve it, that is `detect` or `edit` mode with two sources, the original and the translation: rebuild the term list from the translation, check it the same way, then run the target language's rules and the edit check against the original.
+
 A translation also meets material that a rewrite never has to decide about. Route each kind before you write it:
 
 | In the source | In the translation |
@@ -65,10 +69,16 @@ A translation also meets material that a rewrite never has to decide about. Rout
 | A name or a term that has no spelling you have seen in the target language | Keep the original script, or transliterate it and give the original in parentheses the first time. Don't let a spelling you made up read as the established one |
 | A fact the target grammar needs and the source never states: a person's gender for a past-tense verb, formal or informal "you" | Write the sentence so that it doesn't need the fact. If you supply the fact, take it from somewhere you can check, and put it on that list |
 | A number, a date, a unit | The same value in the target language's format. Don't convert units unless the user asked |
+| A prompt or an instruction block addressed to a model | If the reader will copy it to a model: leave it in the source language and put a short summary in the target language above it. If a model reads it from this page: leave it unchanged and list it. If it is an example to study, translate it. Why: a prompt was tested, if at all, in the language it was written in |
+| "You", when the target language makes the writer choose how formal or how close | Choose by who is addressed (a reader of documentation, a friend, an agent being prompted), keep it within each kind, and list the choice |
 
 *Scope fence:* the rows say where to look. For Russian, `references/russian.md` says what the grammar forces and how dates and numbers are written.
 
 Why: in each row a translation can add something that no sentence of the source said (a gender, a published title, a spelling), and the result reads as fluent, so a reread does not show it.
+
+### `summarize` (a shorter account of a source, or a relay)
+
+Use when asked to summarize, recap, or digest a text, a thread, a meeting, or a paper, and whenever you pass on what a person, a tool, or another agent found. Read `references/summarizing.md` first. Its rule: where the wording is the claim (an error, a fault, a hedge, a number, a decision), quote the source's words with who said them, and paraphrase the rest. Why: the reader of a summary will not open the source, so a claim that got harder in the shortening is one they cannot see and will act on.
 
 ### Iteration budget
 
@@ -105,9 +115,9 @@ The test for every edit is: does the meaning come from the source or an explicit
 
 ## Quick workflow
 
-The steps describe a rewrite. In `detect` mode, skip steps 7 to 9. In `draft` and `translate` modes, write the text after step 4, then run steps 5 to 10 on what you wrote.
+The steps describe a rewrite. In `detect` mode, skip steps 7 to 9. In `draft`, `translate`, and `summarize` modes, write the text after step 4, then run steps 5 to 10 on what you wrote.
 
-1. **Identify the task.** Draft, rewrite, detect, edit-in-place, or translate. Infer genre and audience from the content and prompt.
+1. **Identify the task.** Draft, rewrite, detect, edit-in-place, translate, or summarize. Infer genre and audience from the content and prompt.
 2. **Load the references.** Check the triggers in [Reference files](#reference-files) and read every file whose trigger fires, before the first finding or edit.
 3. **Read for meaning first.** Read the whole text before you edit any of it. Write, for yourself, one sentence saying what the reader should come away knowing. Note what must remain, what facts and uncertainty the text contains, and any place where it contradicts itself. If you can't write that sentence, or most of the text doesn't bear on it, the problem is above the sentence level and sentence edits won't fix it: say so, patch only what the scope allows, and ask the author for the point when it is theirs to supply.
 4. **Choose context.** Pick the closest context profile: `linkedin`, `blog`, `technical-blog`, `investor-email`, `docs`, `casual`, or `fiction`. `references/patterns.md` says which rules each one relaxes, and `references/fiction.md` does that for `fiction`. A text with clearly different parts, such as a post with a README section in it, takes a profile for each part. If it is ambiguous, default to `blog` and mention the assumption only when it materially affects the findings.
@@ -120,17 +130,18 @@ The steps describe a rewrite. In `detect` mode, skip steps 7 to 9. In `draft` an
 
 ## Check what the edit did
 
-A style edit can fail in ways that read better than the original, so a reread does not catch them. After every rewrite, edit, or translation, compare the result with the source, row by row. For a draft, the source is the brief and the material the user supplied. In a translation, look for each item's counterpart, not the same string.
+A style edit can fail in ways that read better than the original, so a reread does not catch them. After every rewrite, edit, or translation, compare the result with the source, row by row. For a draft, the source is the brief and the material the user supplied. A summary has more checks of its own in `references/summarizing.md`. In a translation, look for each item's counterpart, not the same string.
 
 | Check | How | If it fails |
 | --- | --- | --- |
 | Nothing dropped | List the source's numbers, dates, names, quotations, code, and links, and find each one in the result. Start with any edit that was mostly deletion | Restore it. "A 5,697-line file, cut at line 120" must not become "thousands of lines" |
 | Nothing invented | List the same items in the result and find each one in the source | Delete it, or flag the gap |
+| Who and which | Does each named party still do what the source says it did, and does each figure still belong to the thing it measured? Two names or two numbers can trade places and leave every item present | Restore the source's pairing |
 | Rankings, scope, negation | Does each superlative ("the most", "the only", "the first"), scope word ("all", "only", "never", "both", "at once"), and negation in the source still make its claim? | Restore it. "The format that most invites staged reveals" ranks one format above all others; "more than most formats do" does not |
 | Conditions and hedges | Does each condition or qualifier still stand ("if you care more about heat than about throughput", "on the two runs that finished")? Does the result hedge what the source stated flatly? | Restore the condition. Remove the added hedge |
 | Claims | Go through the source sentence by sentence: is each claim still made? Does any sentence of the result assert a cause, a finding, or a property that the source did not? | Restore the claim, or go back to the source's version. "The drop is largest where chains are longest" is not "long chains cause the drop" |
 | Parse time | Is the result shorter but slower to read: three nouns in a row, a noun used as a verb, a long clause missing its "that", a subject waiting behind a list for its verb? | Go back to the source's wording |
-| New habits | Do three or more of your fixes share one new shape, such as every heading turned into an abstract noun phrase? Does the result carry a certainty word the source lacks ("provably", "re-verified")? | Vary the fixes. Drop the word |
+| New habits | Do three or more of your fixes share one new shape, such as every heading turned into an abstract noun phrase? Does the result carry a certainty word the source lacks ("provably", "re-verified")? Did the editing leave a repeated word, a sentence joined to half of the one you cut, or two spellings of one term? | Vary the fixes. Drop the word. Repair the seam |
 
 Count each distinct item once. Its class does not matter as long as it is on the list, and a change that fails two rows is one problem. In `Verification` (see Output format), give the item counts from the first two rows and what the other rows found: "Edit check, model-only: 5 numbers, 7 names, 2 code spans. Missing: 96 and 128GB. Added: 'a few milliseconds'. Changed: 'the best current' became 'a strong'." A clean check ends "all present; nothing added; the other rows are clean." Putting back what the edit dropped is part of the same editing pass.
 
@@ -144,7 +155,7 @@ On a long text, do the countable part of the first two rows with a tool when you
 
 *Scope fence:* the examples show what each row looks for. They are not phrases to match.
 
-Why: a dropped claim and an invented fact are the two worst failures of an editing pass, and both leave fluent prose, so a reread does not show them. Listing the items does. The last two rows guard against what a cleanup adds: compression, and certainty with nothing behind it.
+Why: a dropped claim and an invented fact are the two worst failures of an editing pass, and both leave fluent prose, so a reread does not show them. Listing the items does. The last two rows guard against what a cleanup adds: compression, certainty with nothing behind it, and the seams of its own cuts.
 
 ## Reference files
 
@@ -157,11 +168,12 @@ The detailed rules live in `references/`, so a task loads only what it needs. Re
 | `references/channels.md` | Email, LinkedIn, Slack, blog posts, product or marketing copy; any request for a review score | Channel markers, originality checks, review scoring, channel rewrite rules, accuracy-first copywriting |
 | `references/conversational.md` | Chat messages, PR or issue comments, code comments, commit messages | The conversational baseline and developer-message conventions |
 | `references/technical.md` | A README or doc page, a PR description, a commit message, a postmortem, a results write-up, release notes, a status or session report | Certainty words with nothing behind them, compressed syntax, spec-ese, and the newcomer read for text that describes something that just changed |
+| `references/summarizing.md` | A request to summarize, recap, or digest; a relay of what a person, a tool, or another agent found; a synthesis of several sources | Which sentences to quote and which to paraphrase, how to say who is speaking and what you read, and the checks for a summary |
 | `references/fiction.md` | A story, a scene, a script, or fan fiction: invented characters acting, dialogue lines, scene breaks. A true anecdote told in the past tense is not fiction | What changes from the catalog for fiction, and the tells fiction adds |
 
-Triggers combine: a long English short story reads `patterns.md` and `fiction.md`; a Russian one reads `russian.md` and `fiction.md`; a commit message reads `conversational.md` and `technical.md`. A short message or a one-paragraph rewrite with no trigger needs only this file. If a file is not available, say which one is missing and work from this file alone.
+Triggers combine: a long English short story reads `patterns.md` and `fiction.md`; a Russian one reads `russian.md` and `fiction.md`; a commit message reads `conversational.md` and `technical.md`; a status report that passes on a subagent's findings reads `technical.md` and `summarizing.md`. A short message or a one-paragraph rewrite with no trigger needs only this file. If a file is not available, say which one is missing and work from this file alone.
 
-Why: the full rule set is about 275 KB, which is 60,000 to 90,000 tokens depending on the model, and most tasks use a fraction of it. Loading all of it every time crowds out the text being edited.
+Why: the full rule set is about 300 KB, which is 65,000 to 100,000 tokens depending on the model, and most tasks use a fraction of it. Loading all of it every time crowds out the text being edited.
 
 ## Context fit
 
@@ -208,6 +220,7 @@ Auto-detect the likely genre before using its specific rules. Do not force a cha
 - **Product/marketing copy:** headlines, value propositions, CTAs, feature descriptions, FAQs, and trust claims.
 - **Fiction:** a story, a scene, or a script with invented characters, dialogue lines, and scene breaks; fan fiction set in an existing canon. Read `references/fiction.md`.
 - **Translation:** a request to render a text in another language. Use `translate` mode.
+- **Summary or relay:** a recap, a digest, minutes, or a report of what someone else said or found. Use `summarize` mode.
 
 The markers and rewrite rules for email, LinkedIn, Slack, blogs, and product copy are in `references/channels.md`. Developer conversations, code comments, and commit messages are in `references/conversational.md`. Documentation and technical reports read `references/technical.md`.
 
@@ -239,11 +252,11 @@ Never invent a reaction, lived experience, credential, preference, or opinion to
 
 Use these tiers to triage findings, not to infer authorship. Severity depends on how the text works in context.
 
-- **P0, credibility killers:** cutoff disclaimers such as “As of my last update,” chatbot residue such as “Great question!”, vague unsourced attribution such as “Experts believe,” significance inflation around routine events, and hashtag stuffing where the context profile marks it severe. Fix these first when they are genuinely present in the author's prose.
+- **P0, credibility killers:** source-availability hedges and cutoff disclaimers such as “While specific details are limited” and “As of my last update,” chatbot residue such as “Great question!”, vague unsourced attribution such as “Experts believe,” significance inflation around routine events, and hashtag stuffing where the context profile marks it severe. Fix these first when they are genuinely present in the author's prose.
 - **P1, strong style-pattern candidates:** template phrases, unjustified word-list hits, stacked hedges, narrated candor, and the other entries that `references/patterns.md` lists as P1.
 - **P2, editorial polish:** em dashes, generic conclusions, routine transitions, and the other entries listed there as P2. These are writing-quality observations, not evidence of machine authorship.
 
-For quick passes, prioritize justified P0 and P1 findings. A full audit includes P2. Never elevate a weak or context-exempt match just because the tier sounds serious. `references/fiction.md` and `references/technical.md` set the tiers for their own findings.
+For quick passes, prioritize justified P0 and P1 findings. A full audit includes P2. Never elevate a weak or context-exempt match just because the tier sounds serious. `references/fiction.md`, `references/technical.md`, and `references/summarizing.md` set the tiers for their own findings.
 
 ### Self-reference escape hatch
 
@@ -284,6 +297,10 @@ Return the draft. Below it, list every placeholder you left and every fact the p
 
 Return the translation, then **Choices to review**, one line each: names and terms and how you rendered them; register calls (for Russian, ты or вы); facts the target grammar made you supply, such as a person's gender; whether the quotations are your own rendering; words or idioms with no exact equivalent and what you chose; and every change to the source's content, corrections included. If nothing is open, say so in one line. Add `Verification` on the same terms as a rewrite.
 
+### Summarize mode
+
+Return the summary, opening with what the source says about the reader's question when they gave one. End with one line on what you left out. Add `Verification` with the number of quotations and how each was checked against the source.
+
 ### Factual questions
 
 In any mode, when the text contradicts itself, add a `Factual questions` section: quote both passages and say what would settle the question. In a rewrite, an edit, or a translation, leave both passages as they are.
@@ -294,6 +311,6 @@ This skill ships no scripts or checkers. Unless an external tool (a normalizer, 
 
 ## Source material and provenance
 
-This skill combines and adapts writing guidance from Avoid AI Writing (conorbronsdon/avoid-ai-writing), The Humanizer (adarsh-nellore/cursor-skills), Use conversational language (eai-org/agent-toolkit), anti-slop (miqdadbadjuber/anti-slop), declauding (oaustegard/claude-skills), and the humanizer projects of blader, brandonwise, Aboudjem, and welttowelt. The Russian, fiction, translation, and context-fit rules were written for it. `NOTICE.md` lists each source's version, what it contributed, and its license, and reproduces the MIT notices. No license is claimed for the combined skill, because The Humanizer carries none; check each source's terms before redistributing it.
+This skill combines and adapts writing guidance from Avoid AI Writing (conorbronsdon/avoid-ai-writing), The Humanizer (adarsh-nellore/cursor-skills), Use conversational language (eai-org/agent-toolkit), anti-slop (miqdadbadjuber/anti-slop), declauding (oaustegard/claude-skills), and the humanizer projects of blader, brandonwise, Aboudjem, and welttowelt. The Russian, fiction, translation, summarizing, and context-fit rules were written for it. `NOTICE.md` lists each source's version, what it contributed, and its license, and reproduces the MIT notices. No license is claimed for the combined skill, because The Humanizer carries none; check each source's terms before redistributing it.
 
 Release history is in `CHANGELOG.md`.

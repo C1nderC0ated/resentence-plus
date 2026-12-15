@@ -28,6 +28,19 @@ Where the grounds come from decides the fix:
 
 One adverb that carries a comparison is information; three in a paragraph is a register.
 
+**Say how each result is known.** "The cache is never hit on cold start" reads the same whether you counted it, saw it once, or expect it from the code. In a results write-up, a postmortem, or a status report, give each finding its kind:
+
+| The result was… | Write |
+| --- | --- |
+| Counted | The count with its denominator, and what was counted: "the skill loaded in 0 of 18 runs" |
+| Seen, not counted | That it was seen, and where: "in both sessions I read". No rate, and no "always" |
+| Reasoned from the code or the design, not run | That it is an expectation: "the handler has no retry, so a timeout should surface as a 504; I did not trigger one" |
+| Reported by someone else | Who reported it, and whether you checked |
+
+A small count stays a count: "2 of 3" is not "most runs", and it is not "67%".
+
+*Scope fence:* the labels are for findings a reader will act on. A changelog line or a one-line reply does not need one.
+
 *Scope fence:* none of these words is banned, and the table is not a blocklist. "Never", "nothing", "refuses", and "silently" are right in sentences that show their grounds. Cutting them on sight removes true claims.
 
 Why: these words borrow finality from places that have procedures for producing it (a proof, a court, a test run). A reader who trusts "re-verified" or "no path reaches" stops checking, and that is the cost when the grounds are missing.
@@ -46,10 +59,11 @@ A cleanup that aims only at brevity produces these shapes. Each packs a claim in
 | Subject far from its verb | "Class time, where a total blackout policy would apply under Policy 1, remains protected" | The reader holds the subject in mind until the verb arrives | Give the verb early. Move the list or the aside after the main clause, or into its own sentence | Two or three short items in between, or a subject that is long because it is a quoted name |
 | Mind-or-body verb on a thing | "this asymmetry bites", "the docstring promises", "`is_file()` swallows that" | Readers use animacy to parse, and the verb stands in for a longer plain phrase | Say what happens: "According to the docstring, …", "this causes a problem when…" | The pairing is conventional: "the function expects an int", "the table shows" |
 | Pointer to something not yet introduced | "the three real cases", "that pass", "the first", where nothing earlier in the text names them | The reader has to guess what is meant, or go looking for it | Name the thing, or introduce it before you point at it | The text introduced it earlier, or it is common knowledge for every reader of this text |
+| Arrow or plus sign standing in for a verb | "ladders gemini → claude → self", "request → router → worker", "Built with FastAPI + Jinja2 + HTMX" | `A → B` can mean A calls B, becomes B, falls back to B, or is followed by B, and the reader has to pick one. A plus-sign stack names parts and says nothing about what each does | Write the verb: "tries Gemini first, then Claude, then the calling model". Say what each component is for | A value changing ("115,717 → 60,147"), a menu path, a diagram, or a sequence the reader will follow step by step, which can also be a numbered list |
 
 *Scope fence:* one-line comments, commit subjects, and feature lists are clipped on purpose and stay that way. These checks are for sentences that explain or report.
 
-Evidence: Clark, Martin and Mahowald, [Why is AI-generated language so hard to understand?](https://arxiv.org/abs/2610.29162) (2026), compared output from fourteen models with paraphrases of the same text and with human writing. Most models used more of constructions like these, which psycholinguistics links to slower reading, and the gap was wider in chat and coding sessions than in essays. The paper gives no editing advice; the fixes are declauding's. The last row is not from the paper: it comes from the rule against unexplained shorthand in `references/conversational.md` and from a test read of real release notes. The evidence is for English. For Russian, the nearest checks are the genitive chains and officialese in `references/russian.md`.
+Evidence: Clark, Martin and Mahowald, [Why is AI-generated language so hard to understand?](https://arxiv.org/abs/2610.29162) (2026), compared output from fourteen models with paraphrases of the same text and with human writing. Most models used more of constructions like these, which psycholinguistics links to slower reading, and the gap was wider in chat and coding sessions than in essays. The paper gives no editing advice; the fixes are declauding's. The last two rows are not from the paper. The pointer row comes from the rule against unexplained shorthand in `references/conversational.md` and from a test read of real release notes; the arrow row is declauding entry 57. The evidence is for English. For Russian, the nearest checks are the genitive chains and officialese in `references/russian.md`.
 
 ## Spec-ese
 
