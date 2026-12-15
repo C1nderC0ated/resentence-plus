@@ -50,7 +50,7 @@ A rewrite comes back as the revised text, a short list of what changed, and a no
 | `references/summarizing.md` | Summaries, recaps, relays of what someone else found |
 | `references/fiction.md` | Stories, scenes, scripts, fan fiction |
 
-Loading costs context. `SKILL.md` is about 44 KB and the eight files together about 296 KB. In tokens that is roughly 10,000 to 15,000 for `SKILL.md` and 65,000 to 100,000 for everything, depending on the model's tokenizer.
+Loading costs context. `SKILL.md` is about 44 KB and the eight files together about 298 KB. In tokens that is roughly 10,000 to 15,000 for `SKILL.md` and 65,000 to 100,000 for everything, depending on the model's tokenizer.
 
 ## Install
 
